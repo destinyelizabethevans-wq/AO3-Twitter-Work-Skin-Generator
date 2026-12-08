@@ -1,0 +1,2760 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AO3 Twitter Work Skin Generator</title>
+<style>
+:root{color-scheme:light dark;font-family:system-ui,sans-serif}
+body{margin:0 auto;max-width:760px;padding:12px;background:Canvas;color:CanvasText}
+h1{font-size:20px}fieldset{border:1px solid #8886;border-radius:8px;margin:10px 0;padding:8px 10px}legend{font-weight:600}
+label{display:block;font-size:13px;margin:6px 0}label.c{display:inline-block;margin-right:12px}
+input[type=text],select,textarea{width:100%;box-sizing:border-box;padding:6px;font:inherit;font-size:14px}textarea{min-height:56px}
+button{padding:8px 12px;margin:3px 3px 3px 0;font:inherit;cursor:pointer}.tabs button.on{font-weight:700;outline:2px solid}
+.row{border:1px dashed #8886;border-radius:6px;padding:6px;margin:8px 0}#out{height:140px;font:12px monospace}
+#pv{background:#8883;border-radius:8px;padding:10px 0;overflow-x:auto}[hidden]{display:none}.w{color:#c33;display:block;font-size:12px}.pb{padding:4px 12px;margin:2px 0 4px}.row.cl .rb{display:none}fieldset.fc>*:not(legend){display:none}.ft{margin-left:8px;padding:2px 10px}.rhd{display:flex;gap:8px;align-items:center}.rn{font-size:13px}
+</style>
+<style>
+#workskin .screenreader {
+  position: absolute;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+#workskin p {
+  line-height: 1.2em;
+}
+
+#workskin a,
+#workskin a:link,
+#workskin a:visited,
+#workskin a:hover {
+  border-bottom: none;
+  color: inherit;
+  text-decoration: none;
+}
+
+#workskin ::-webkit-scrollbar {
+  width: 10px;
+}
+
+#workskin ::-webkit-scrollbar-track {
+  background: none;
+}
+
+#workskin ::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.5);
+  border-radius: 10px;
+}
+
+#workskin ::-webkit-scrollbar-thumb:hover {
+  background: rgba(0,0,0,0.7);
+  border-radius: 10px;
+}
+
+#workskin .twt {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Ubuntu, "Helvetica Neue", sans-serif;
+  width: 332px;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  font-size: 0;
+  padding-top: 2px;
+}
+
+#workskin .twt .bg1,
+#workskin .twt .bg2,
+#workskin .twt .bg3 {
+  min-width: 330px;
+  position: relative;
+  border-radius: 2px;
+}
+
+#workskin .twt .bg1 {
+  overflow: hidden;
+  padding-bottom: 10px;
+  margin-top: 10px;
+  border: 1px solid;
+}
+
+#workskin .twt .bg2 {
+  height: 540px;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  border-bottom: 1px solid;
+}
+
+#workskin .twt .bg3 {
+  height: 530px;
+  overflow-y: scroll;
+  overflow-x: hidden;
+  border-bottom: 1px solid;
+}
+
+#workskin .twt hr.line,
+#workskin .twt hr.line2 {
+  border: none;
+  position: relative;
+  height: .8px;
+  width: 100%;
+}
+
+#workskin .twt hr.line {
+  margin-top: 8px;
+  margin-bottom: 3px;
+  margin-left: 0px;
+}
+
+#workskin .twt hr.line2 {
+  opacity: 0;
+  margin-top: 0px;
+  margin-bottom: -28px;
+}
+
+#workskin .twt .headerdm {
+  min-width: 330px;
+  top: 0px;
+  vertical-align: top;
+  border-bottom: 1px solid;
+  padding-top: 20px;
+  height: 30px;
+  margin-bottom: 10px;
+  margin-top: 0px;
+  position: sticky;
+  z-index: 8;
+}
+
+#workskin .twt .icon {
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+  z-index: 3;
+  width: 45px;
+  height: 45px;
+  vertical-align: top;
+  margin-top: 5px;
+  margin-left: 6px;
+  border: 4px solid;
+}
+
+#workskin .twt .headerdmicon {
+  width: 30px;
+  height: 30px;
+  vertical-align: top;
+  margin-top: -8px;
+  margin-left: 62px;
+  z-index: 3;
+}
+
+#workskin .twt .iconqt {
+  float: left;
+  width: 19px;
+  height: 19px;
+  margin-top: -23px;
+  margin-left: -2px;
+}
+
+#workskin .twt .twtcircleicon {
+  width: 26px;
+  margin-top: 10px;
+  left: 18px;
+}
+
+#workskin .twt .icondm {
+  width: 30px;
+  height: 30px;
+  left: -42px;
+  bottom: 2px;
+  z-index: 3;
+}
+
+#workskin .twt .headerdmicon,
+#workskin .twt .iconqt,
+#workskin .twt .twtcircleicon,
+#workskin .twt .icondm {
+  border-radius: 50%;
+  position: absolute;
+  overflow: hidden;
+}
+
+#workskin .twt .headerbutton1,
+#workskin .twt .headerbutton4 {
+  width: 30px;
+  height: 30px;
+  vertical-align: top;
+  position: absolute;
+  display: inline-block;
+  background-size: 100%;
+  background-repeat: no-repeat;
+}
+
+#workskin .twt .headerbutton1 {
+  margin-top: -7px;
+  margin-left: 17px;
+}
+
+#workskin .twt .headerbutton4 {
+  margin-top: -8px;
+  margin-left: 285px;
+}
+
+#workskin .twt .headertext {
+  max-width: 200px;
+  vertical-align: top;
+  margin-top: 5px;
+  margin-left: 67px;
+  position: absolute;
+  font-size: 20px;
+  display: inline-block;
+  font-weight: medium;
+}
+
+#workskin .twt .headerdmtext {
+  max-width: 150px;
+  vertical-align: top;
+  padding-top: 10px;
+  height: 30px;
+  overflow: hidden;
+  margin-top: -5px;
+  margin-left: 100px;
+  position: absolute;
+  font-size: 17px;
+  display: inline-block;
+  font-weight: bold;
+}
+
+#workskin .twt .footer {
+  position: relative;
+}
+
+#workskin .twt .footerbutton6,
+#workskin .twt .dmfooterbutton1,
+#workskin .twt .dmfooterbutton2,
+#workskin .twt .dmfooterbutton3 {
+  width: 26px;
+  height: 26px;
+  vertical-align: top;
+  display: inline-block;
+  background-size: 100%;
+  background-repeat: no-repeat;
+}
+
+#workskin .twt .footerbutton6 {
+  margin-top: 4px;
+  margin-left: 273px;
+}
+
+#workskin .twt .dmfooter,
+#workskin .twt .dmfooterblocked {
+  min-width: 330px;
+  height: 50px;
+  position: relative;
+  vertical-align: bottom;
+  overflow: hidden;
+ top: -5px;
+margin-bottom: -12px;
+}
+
+#workskin .twt .dmfooter {
+  padding-bottom: 0px;
+}
+
+#workskin .twt .dmfooterblocked {
+  border-top: 1px solid;
+  text-align: center;
+  padding: 0px 5px 0px 5px;
+  font-size: 12px;
+}
+
+#workskin .twt .dmfooterbar {
+  height: 42px;
+  width: 306px;
+  top: 5px;
+  left: 11px;
+  border-radius: 20px;
+  text-align: left;
+  overflow: hidden;
+  position: absolute;
+}
+
+#workskin .twt .dmfooterbartext {
+  display: inline-block;
+  position: absolute;
+  margin-top: 19.5px;
+  margin-left: 86px;
+  font-size: 13.5px;
+}
+
+#workskin .twt .dmfooterbutton1 {
+  margin-left: 17px;
+  margin-top: 6px;
+  position: absolute;
+}
+
+#workskin .twt .dmfooterbutton2 {
+  margin-left: 50px;
+  margin-top: 6px;
+  position: absolute;
+}
+
+#workskin .twt .dmfooterbutton3 {
+  margin-left: 265px;
+  margin-top: 6px;
+  position: absolute;
+}
+
+#workskin .twt .twtfooter {
+  width: 300px;
+  left: 14px;
+  height: 38px;
+  top: 0px;
+  position: relative;
+  vertical-align: bottom;
+  border-bottom: 1px solid;
+}
+
+#workskin .twt .twtfootertext {
+  font-size: 14px;
+  display: inline-block;
+  position: relative;
+  width: 270px;
+  text-align: left;
+  top: 22px;
+}
+
+#workskin .twt .reply {
+  min-height: 50px;
+  min-width: 330px;
+  max-width: 330px;
+  vertical-align: top;
+  top: -5px;
+}
+
+#workskin .twt .replycontent {
+  margin-top: -15px;
+  padding-left: 65px;
+  font-size: 14px;
+  display: inline-block;
+  width: 245px;
+  text-align: left;
+}
+
+#workskin .twt .replyid {
+  padding-left: 65px;
+  margin-top: -40px;
+  margin-bottom: 2px;
+}
+
+#workskin .twt .replyname {
+  font-weight: bold;
+  font-size: 14.1px;
+}
+
+#workskin .twt .replyhandle {
+  font-size: 14.1px;
+}
+
+#workskin .twt .replydots,
+#workskin .twt .twtdots {
+  position: absolute;
+  height: 18px;
+  width: 18px;
+  margin-left: 300px;
+  background-size: 100%;
+  background-repeat: no-repeat;
+}
+
+#workskin .twt .replydots {
+  margin-top: -16px;
+}
+
+#workskin .twt .twtdots {
+  margin-top: -50px;
+}
+
+#workskin .twt .links {
+  color: #209AED;
+}
+
+#workskin .twt .replyingto {
+  height: 18px;
+  width: 200px;
+  margin-left: 64px;
+  margin-top: -16px;
+  margin-bottom: 18px;
+  font-size: 14px;
+}
+
+#workskin .twt .replyvertical1,
+#workskin .twt .replyvertical2,
+#workskin .twt .replyvertical3,
+#workskin .twt .replyvertical4,
+#workskin .twt .replyvertical5 {
+  border-left: 2.7px solid;
+  display: inline-block;
+  position: relative;
+  z-index: 2;
+}
+
+#workskin .twt .replyvertical1 {
+  min-height: 100px;
+  top: 22px;
+  left: 32px;
+}
+
+#workskin .twt .replyvertical2 {
+  min-height: 150px;
+  top: 28px;
+  left: 32px;
+}
+
+#workskin .twt .replyvertical3 {
+  min-height: 200px;
+  top: 25px;
+  left: 32px;
+}
+
+#workskin .twt .replyvertical4 {
+  min-height: 250px;
+  top: 22px;
+  left: 32px;
+}
+
+#workskin .twt .replyvertical5 {
+  min-height: 340px;
+  top: 22px;
+  left: 32px;
+}
+
+#workskin .twt .sharebar,
+#workskin .twt .sharebar1,
+#workskin .twt .sharebar2,
+#workskin .twt .sharebar3,
+#workskin .twt .sharebar4,
+#workskin .twt .sharebar5 {
+  min-height: 28px;
+  margin-top: -12px;
+  margin-left: 29px;
+}
+
+#workskin .twt .sharebar {
+  margin-bottom: -3px;
+}
+
+#workskin .twt .sharebar1 {
+  margin-bottom: -95px;
+}
+
+#workskin .twt .sharebar2 {
+  margin-bottom: -152px;
+}
+
+#workskin .twt .sharebar3 {
+  margin-bottom: -200px;
+}
+
+#workskin .twt .sharebar4 {
+  margin-bottom: -250px;
+}
+
+#workskin .twt .sharebar5 {
+  margin-bottom: -340px;
+}
+
+#workskin .twt .replybutton1a,
+#workskin .twt .replybutton1b,
+#workskin .twt .replybutton2a,
+#workskin .twt .replybutton2b,
+#workskin .twt .replybutton2c,
+#workskin .twt .replybutton3a,
+#workskin .twt .replybutton3b,
+#workskin .twt .replybutton4 {
+  width: 18px;
+  height: 18px;
+  background-size: 100%;
+  background-repeat: no-repeat;
+  display: inline-block;
+  vertical-align: top;
+  margin-top: 6px;
+  position: absolute;
+}
+
+#workskin .twt .replybutton1a,
+#workskin .twt .replybutton1b {
+  margin-left: 37px;
+}
+
+#workskin .twt .replybutton2a,
+#workskin .twt .replybutton2b,
+#workskin .twt .replybutton2c {
+  margin-left: 106px;
+}
+
+#workskin .twt .replybutton3a,
+#workskin .twt .replybutton3b {
+  margin-left: 175px;
+}
+
+#workskin .twt .replybutton4 {
+  margin-left: 244px;
+}
+
+#workskin .twt .reply1a,
+#workskin .twt .reply1b,
+#workskin .twt .reply2a,
+#workskin .twt .reply2b,
+#workskin .twt .reply2c,
+#workskin .twt .reply3a,
+#workskin .twt .reply3b {
+  font-size: 12px;
+  margin-top: 14px;
+  margin-bottom: -10px;
+  display: inline-block;
+  position: absolute;
+}
+
+#workskin .twt .reply1a,
+#workskin .twt .reply1b {
+  margin-left: 60px;
+}
+
+#workskin .twt .reply2a,
+#workskin .twt .reply2b {
+  margin-left: 130px;
+}
+
+#workskin .twt .reply2c {
+  color: #00BA7B;
+  margin-left: 130px;
+}
+
+#workskin .twt .reply3a {
+  margin-left: 198px;
+}
+
+#workskin .twt .reply3b {
+  color: #F91880;
+  margin-left: 198px;
+}
+
+#workskin .twt .replyqtbox {
+  width: 226px;
+  margin-bottom: 25px;
+}
+
+#workskin .twt .twtqtbox {
+  width: 275px;
+  margin-bottom: 19px;
+}
+
+#workskin .twt .twtqtbox,
+#workskin .twt .replyqtbox,
+#workskin .twt .mutedbox {
+  border: .8px solid;
+  border-radius: 10px;
+  margin-top: -8px;
+  padding: 10px 8px 0px 10px;
+}
+
+#workskin .twt .qtcontent {
+  font-size: 14px;
+  margin-top: -3px;
+  margin-bottom: -10px;
+}
+
+#workskin .twt .qtid {
+  padding-left: 25px;
+  font-size: 14px;
+  margin-top: -40px;
+  position: absolute;
+}
+
+#workskin .twt .mutedbox {
+  width: 226px;
+  height: 43px;
+  margin-bottom: 25px;
+  overflow: hidden;
+}
+
+#workskin .twt .mutedcontent {
+  margin: -20px;
+  position: absolute;
+  display: inline-block;
+  overflow: hidden;
+  width: 190px;
+  font-size: 13.5px;
+}
+
+#workskin .twt .mutedview {
+  margin-top: -12px;
+  position: absolute;
+  display: inline-block;
+  overflow: hidden;
+  width: 50px;
+  left: 270px;
+  font-weight: bold;
+  font-size: 13.5px;
+}
+
+#workskin .twt .replypoll {
+  height: 29px;
+  width: 243px;
+  margin-top: -5px;
+  margin-bottom: 8px;
+  border: 1px solid;
+  border-radius: 15px;
+  text-align: center;
+  overflow: hidden;
+  border-color: #209AED;
+}
+
+#workskin .twt .replypolltext {
+  display: inline-block;
+  font-weight: bold;
+  position: relative;
+  top: -13.5px;
+  font-size: 13px;
+  color: #209AED;
+}
+
+#workskin .twt .pollvotes {
+  margin-bottom: 5px;
+  margin-left: 2px;
+  margin-right: 10px;
+  font-size: 12px;
+  display: inline-block;
+}
+
+#workskin .twt .replypollresults {
+  height: 29px;
+  width: 243px;
+  margin-top: -5px;
+  margin-bottom: 8px;
+  border-radius: 5px;
+  text-align: left;
+  overflow: hidden;
+}
+
+#workskin .twt .replypollresultstext {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  width: 215px;
+  top: -12.5px;
+  left: 8px;
+  margin-right: -10px;
+  font-size: 13px;
+  z-index: 3;
+}
+
+#workskin .twt .replypollresultstext2 {
+  position: relative;
+  display: inline-block;
+  top: -30px;
+  left: -2px;
+  font-size: 13px;
+  z-index: 3;
+}
+
+#workskin .twt .pollbarwinner,
+#workskin .twt .pollbarothers {
+  z-index: 2;
+  left: -10px;
+  top: -69px;
+  margin-right: -20px;
+  border-radius: 5px;
+  min-width: 10px;
+  border: 2px solid;
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+}
+
+#workskin .twt .pollbarwinner {
+  height: 26px;
+}
+
+#workskin .twt .pollbarothers {
+  height: 25px;
+}
+
+#workskin .twt .pollbarwin25,
+#workskin .twt .pollbarwin50,
+#workskin .twt .pollbarwin75,
+#workskin .twt .pollbarwin100,
+#workskin .twt .pollbarlos25,
+#workskin .twt .pollbarlos50 {
+  margin-top: -50px;
+  height: 70px;
+  display: inline-block;
+  position: relative;
+}
+
+#workskin .twt .pollbarwin25,
+#workskin .twt .pollbarlos25 {
+  width: 60px;
+}
+
+#workskin .twt .pollbarwin50,
+#workskin .twt .pollbarlos50 {
+  width: 120px;
+}
+
+#workskin .twt .pollbarwin75 {
+  width: 180px;
+}
+
+#workskin .twt .pollbarwin100 {
+  width: 250px;
+}
+
+#workskin .twt .twtpollbarwinner {
+  z-index: 2;
+  left: -10px;
+  top: -65px;
+  margin-right: -20px;
+  border-radius: 5px;
+  min-width: 10px;
+  height: 25px;
+  border: 2px solid;
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+}
+
+#workskin .twt .twtpollbarothers {
+  z-index: 2;
+  left: -10px;
+  top: -65px;
+  margin-right: -20px;
+  border-radius: 5px;
+  min-width: 10px;
+  height: 25px;
+  border: 2px solid;
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+}
+
+#workskin .twt .twtpollbarwin25,
+#workskin .twt .twtpollbarwin50,
+#workskin .twt .twtpollbarwin75,
+#workskin .twt .twtpollbarwin100,
+#workskin .twt .twtpollbarlos25,
+#workskin .twt .twtpollbarlos50 {
+  margin-top: -50px;
+  height: 70px;
+  display: inline-block;
+  position: relative;
+  background-size: 100%;
+  background-repeat: repeat;
+  margin-left: -10px;
+}
+
+#workskin .twt .twtpollbarwin25,
+#workskin .twt .twtpollbarlos25 {
+  width: 75px;
+}
+
+#workskin .twt .twtpollbarwin50,
+#workskin .twt .twtpollbarlos50 {
+  width: 150px;
+}
+
+#workskin .twt .twtpollbarwin75 {
+  width: 225px;
+}
+
+#workskin .twt .twtpollbarwin100 {
+  width: 300px;
+}
+
+#workskin .twt .twtid {
+  padding-left: 65px;
+  margin-top: -63px;
+  font-size: 14px;
+}
+
+#workskin .twt .twtcontent {
+  margin-top: -24px;
+  padding: 0px 0px 0px 14px;
+  font-size: 16px;
+  display: inline-block;
+  width: 300px;
+  text-align: left;
+}
+
+#workskin .twt .twttimebox {
+  width: 314px;
+  min-height: 28px;
+  margin-top: 0px;
+  margin-left: 8px;
+  margin-bottom: 20px;
+}
+
+#workskin .twt .twttime {
+  font-size: 13px;
+  display: inline-block;
+  width: 300px;
+  text-align: left;
+  margin-left: 5px;
+}
+
+#workskin .twt .twtnumbers1 {
+  font-size: 13px;
+  margin-top: 14px;
+  margin-bottom: 10px;
+  margin-left: 5px;
+  display: inline-block;
+  position: relative;
+  font-weight: bold;
+}
+
+#workskin .twt .twttext {
+  font-size: 13px;
+  font-weight: normal;
+}
+
+#workskin .twt .twtnumbers2 {
+  font-size: 13px;
+  margin-top: 14px;
+  margin-bottom: 10px;
+  margin-left: 25px;
+  display: inline-block;
+  position: absolute;
+  font-weight: bold;
+}
+
+#workskin .twt .twtnumbers3 {
+  font-size: 13px;
+  margin-top: 14px;
+  margin-bottom: 10px;
+  margin-left: 145px;
+  display: inline-block;
+  position: absolute;
+  font-weight: bold;
+}
+
+#workskin .twt .twtbutton1a,
+#workskin .twt .twtbutton1b,
+#workskin .twt .twtbutton2a,
+#workskin .twt .twtbutton2b,
+#workskin .twt .twtbutton2c,
+#workskin .twt .twtbutton3a,
+#workskin .twt .twtbutton3b,
+#workskin .twt .twtbutton4 {
+  width: 24px;
+  height: 24px;
+  background-size: 100%;
+  background-repeat: no-repeat;
+  display: inline-block;
+  vertical-align: top;
+  margin-top: 3px;
+  position: absolute;
+}
+
+#workskin .twt .twtbutton1a,
+#workskin .twt .twtbutton1b {
+  margin-left: -2px;
+}
+
+#workskin .twt .twtbutton2a,
+#workskin .twt .twtbutton2b,
+#workskin .twt .twtbutton2c {
+  margin-left: 80px;
+}
+
+#workskin .twt .twtbutton3a,
+#workskin .twt .twtbutton3b {
+  margin-left: 165px;
+}
+
+#workskin .twt .twtbutton4 {
+  margin-left: 247px;
+}
+
+#workskin .twt .twtpoll {
+  height: 29px;
+  width: 295px;
+  margin-top: -5px;
+  margin-bottom: 8px;
+  border: 1px solid;
+  border-radius: 15px;
+  text-align: center;
+  overflow: hidden;
+  border-color: #209AED;
+}
+
+#workskin .twt .twtpolltext {
+  display: inline-block;
+  font-weight: bold;
+  position: relative;
+  top: -18px;
+  margin-bottom: 2px;
+  font-size: 13px;
+  color: #209AED;
+}
+
+#workskin .twt .twtpollresults {
+  height: 34px;
+  width: 295px;
+  margin-top: -5px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  text-align: left;
+  overflow: hidden;
+}
+
+#workskin .twt .twtpollresultstext1 {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  width: 275px;
+  top: -7px;
+  left: 8px;
+  margin-right: -10px;
+  font-size: 13px;
+  z-index: 3;
+}
+
+#workskin .twt .twtpollresultstext2 {
+  position: relative;
+  display: inline-block;
+  top: -30px;
+  left: -9px;
+  font-size: 13px;
+  z-index: 3;
+}
+
+#workskin .twt .twtcirclebox1 {
+  min-height: 50px;
+  width: 310px;
+  margin-left: -4px;
+  margin-top: 10px;
+  margin-bottom: 13px;
+  border-radius: 10px;
+}
+
+#workskin .twt .twtcirclecontent {
+  margin-top: 7px;
+  margin-left: 44px;
+  margin-right: 12px;
+  font-size: 13px;
+  display: inline-block;
+  line-height: 17px;
+  text-align: left;
+}
+
+#workskin .twt .dmsent1 {
+  float: right;
+  margin: 0.1em 1em;
+  margin-top: 0.2em;
+  margin-bottom: 0.2em;
+  border-radius: 18px 18px 18px 18px;
+  padding: .6em 1em .7em 1em;
+  max-width: 70%;
+  clear: both;
+  font-size: 14px;
+  position: relative;
+  line-height: 16px;
+  min-height: 19px;
+  text-align: left !important;
+  color: #FFFFFF;
+  background: #209AED;
+}
+
+#workskin .twt .dmsent2 {
+  float: right;
+  margin: 0.1em 1em;
+  margin-top: 0.2em;
+  margin-bottom: 5px;
+  border-radius: 18px 18px 4px 18px;
+  padding: .6em 1em .7em 1em;
+  max-width: 70%;
+  clear: both;
+  position: relative;
+  font-size: 14px;
+  line-height: 16px;
+  min-height: 19px;
+  text-align: left !important;
+  color: #FFFFFF;
+  background: #209AED;
+}
+
+#workskin .twt .dmreceived1 {
+  float: left;
+  margin: 0.1em 1em;
+  margin-top: 0.2em;
+  margin-bottom: 0.2em;
+  border-radius: 18px 18px 18px 18px;
+  padding: .6em 1em .7em 1em;
+  max-width: 70%;
+  clear: both;
+  position: relative;
+  font-size: 14px;
+  line-height: 16px;
+  min-height: 19px;
+  text-align: left !important;
+}
+
+#workskin .twt .dmreceived2 {
+  float: left;
+  margin: 0.1em 1em;
+  margin-top: 0.2em;
+  margin-bottom: 0.2em;
+  border-radius: 18px 18px 18px 4px;
+  padding: .6em 1em 0.7em 1em;
+  max-width: 70%;
+  clear: both;
+  font-size: 14px;
+  position: relative;
+  line-height: 16px;
+  min-height: 19px;
+  text-align: left !important;
+}
+
+#workskin .twt .dmtimestampsent {
+  float: right;
+  margin-top: 0px;
+  margin-right: -3px;
+  font-size: 11px;
+  text-align: right !important;
+  max-width: 70%;
+  height: 13px;
+  position: relative;
+  line-height: 13px;
+  display: inline-block;
+}
+
+#workskin .twt .dmtimestampreceived {
+  float: left;
+  margin-top: 2px;
+  margin-left: -8px;
+  font-size: 11px;
+  text-align: left !important;
+  max-width: 70%;
+  height: 13px;
+  position: relative;
+  line-height: 13px;
+  display: inline-block;
+}
+
+#workskin .twt .dmaddreactionsmall {
+  height: 16px;
+  width: 16px;
+  position: absolute;
+  display: inline-block;
+  vertical-align: bottom;
+  background-size: 100%;
+  background-repeat: no-repeat;
+}
+
+#workskin .twt .dmaddreactionbig {
+  height: 19px;
+  width: 19px;
+  position: absolute;
+  display: inline-block;
+  vertical-align: bottom;
+  background-size: 100%;
+  background-repeat: no-repeat;
+  margin-left: 7px;
+  margin-top: 5px;
+}
+
+#workskin .twt .dmreactionsent {
+  float: right;
+  margin: -1.2em 1.4em 2em 0em;
+  padding: 0;
+  font-size: 16px;
+  text-align: right !important;
+  width: 90%;
+  height: 13px;
+  position: relative;
+  line-height: 10px;
+  display: inline-block;
+}
+
+#workskin .twt .dmreactiontext {
+  font-size: 11px;
+  margin-right: 6px;
+  display: inline-block;
+}
+
+#workskin .twt .dmreactionreceived {
+  float: left;
+  margin: -1.2em 0em 2em 1.4em;
+  padding: 0em;
+  font-size: 16px;
+  text-align: left !important;
+  width: 90%;
+  height: 13px;
+  position: relative;
+  line-height: 10px;
+  display: inline-block;
+}
+
+#workskin .twt .dmreactionborder {
+  left: -5px;
+  top: 20px;
+  border-radius: 18px 18px 18px 18px;
+  border: 1px solid;
+  width: 40px;
+  height: 22px;
+  clear: both;
+  position: absolute;
+}
+
+#workskin .twt .dmgroupchat {
+  float: right;
+  width: 280px;
+}
+
+#workskin .twt .dmemojisent {
+  float: right;
+  margin: 0.1em 1em;
+  margin-top: 0.2em;
+  margin-bottom: 0.2em;
+  border-radius: 18px 18px 18px 18px;
+  padding: .2em;
+  max-width: 70%;
+  clear: both;
+  font-size: 20px;
+  position: relative;
+  line-height: 24px;
+  min-height: 22px;
+  text-align: right !important;
+}
+
+#workskin .twt .dmemojireceived {
+  float: left;
+  margin: 0.1em 1em;
+  margin-top: 0.2em;
+  margin-bottom: 0.2em;
+  border-radius: 18px 18px 18px 18px;
+  padding: .2em .2em .2em .1em;
+  max-width: 70%;
+  clear: both;
+  position: relative;
+  font-size: 20px;
+  line-height: 24px;
+  min-height: 22px;
+  text-align: left !important;
+}
+
+#workskin .twt .dmsentimg {
+  float: right;
+  margin: 0.1em 1em;
+  margin-top: 0.2em;
+  margin-bottom: 0.2em;
+  border-radius: 18px 18px 18px 18px;
+  max-width: 70%;
+  font-size: 14px;
+  clear: both;
+  position: relative;
+  min-height: 50px;
+  overflow: hidden;
+}
+
+#workskin .twt .dmreceivedimg {
+  float: left;
+  margin: 0.1em 1em;
+  margin-top: 0.2em;
+  margin-bottom: 0.2em;
+  font-size: 14px;
+  border-radius: 18px 18px 18px 18px;
+  max-width: 70%;
+  clear: both;
+  position: relative;
+  min-height: 50px;
+  overflow: hidden;
+}
+
+#workskin .twt .linkdmreceived {
+  color: #209AED;
+  text-decoration: underline;
+}
+
+#workskin .twt .linkdmsent {
+  text-decoration: underline;
+}
+
+#workskin .twt .dmdate {
+  font-size: 11px;
+  height: 13px;
+  width: 328px;
+  overflown: hidden;
+  font-weight: bold;
+  display: inline-block;
+  position: relative;
+  line-height: 13px;
+  text-align: center;
+  float: right;
+  margin-top: 8px;
+  margin-bottom: 12px;
+}
+
+#workskin .twt .dmvoicereceived,
+#workskin .twt .dmvoicesent {
+  margin-left: -5px;
+  margin-bottom: -11px;
+  top: -3px;
+  height: 30px;
+  width: 30px;
+  background-repeat: no-repeat;
+  background-size: 100%;
+  position: relative;
+  display: inline-block;
+  z-index: 5;
+}
+
+#workskin .twt .dmvoicereceived {
+  background-image: url("https://i.ibb.co/LNDMZJf/playreceived.png");
+}
+
+#workskin .twt .dmvoicesent {
+  background-image: url("https://i.ibb.co/Z2bxpjJ/playsent.png");
+}
+
+#workskin .twt .dmvoicetimer {
+  opacity: .7;
+  display: inline-block;
+  margin-top: 3px;
+  padding-left: 20px;
+}
+
+#workskin .twt audio {
+  opacity: 0;
+  border-radius: 7px;
+  width: 100px;
+  z-index: 6;
+  position: absolute;
+}
+
+#workskin .twt audio::-webkit-media-controls-play-button {
+  height: 80px;
+  margin-top: 1px;
+  margin-left: -25px;
+}
+
+#workskin .twt .twtcantreply {
+  min-height: 50px;
+  width: 310px;
+  margin-left: -4px;
+  margin-top: 10px;
+  margin-bottom: 13px;
+  border-radius: 10px;
+}
+
+#workskin .twt .end2 {
+  border-radius: 50%;
+  width: 3px;
+  height: 3px;
+  margin-top: 15px;
+  margin-left: 163px;
+  position: relative;
+}
+
+#workskin .twt .end2 {
+  margin-bottom: 15px;
+}
+
+#workskin .twt .blockedcontent,
+#workskin .twt .twtblockedcontent {
+  margin-top: 1px;
+  margin-left: 0px;
+  display: inline-block;
+  width: 273px;
+  font-size: 13.5px;
+  line-height: 14px;
+  z-index: 9;
+}
+
+#workskin .twt .verticalblocked {
+  border-left: 2.7px solid;
+  min-height: 38px;
+  display: inline-block;
+  position: relative;
+  top: 22px;
+  left: 32px;
+  z-index: 2;
+}
+
+#workskin .twt .qtdeleted {
+  padding: 0px 1px 0px 10px;
+  width: 230px;
+  min-height: 50px;
+  margin-top: -8px;
+  margin-bottom: 25px;
+  border: .8px solid;
+  border-radius: 10px;
+  z-index: 9;
+}
+
+#workskin .twt .twtqtdeleted {
+  padding: 1px 8px 0px 10px;
+  min-height: 50px;
+  width: 275px;
+  margin-top: -8px;
+  margin-bottom: 19px;
+  border: .8px solid;
+  border-radius: 10px;
+  z-index: 9;
+}
+
+#workskin .twt .deleted {
+  display: inline-block;
+  margin-top: 30px;
+  width: 329px;
+  margin-left: 1px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+#workskin .twt .deletedbox {
+  min-height: 20px;
+  margin-top: 40px;
+}
+
+#workskin .twt .blockedbox {
+  min-height: 50px;
+  margin-top: 10px;
+}
+
+#workskin .twt .deletedbox,
+#workskin .twt .blockedbox {
+  padding: 10px 2px 10px 10px;
+  width: 287px;
+  margin-bottom: -19px;
+  margin-left: 12px;
+  border: .8px solid;
+  border-radius: 10px;
+  z-index: 9;
+}
+
+#workskin .twt .replyimgbox1,
+#workskin .twt .replyimgbox2a,
+#workskin .twt .replyimgbox2b,
+#workskin .twt .replyimgbox3a,
+#workskin .twt .replyimgbox3b,
+#workskin .twt .replyimgbox4a,
+#workskin .twt .replyimgbox4b,
+#workskin .twt .imgboxcenA,
+#workskin .twt .imgboxcenB,
+#workskin .twt .imgboxcenC,
+#workskin .twt .twtimgbox1,
+#workskin .twt .twtimgbox2a,
+#workskin .twt .twtimgbox2b,
+#workskin .twt .twtimgbox3a,
+#workskin .twt .twtimgbox3b,
+#workskin .twt .twtimgbox4a,
+#workskin .twt .twtimgbox4b,
+#workskin .twt .qtimgbox1,
+#workskin .twt .twtimgboxqt1 {
+  font-size: 0px;
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+
+#workskin .twt .replyimgbox1,
+#workskin .twt .twtimgbox1 {
+  min-height: 120px;
+  max-height: 320px;
+  border-radius: 10px;
+  margin-top: -12px;
+}
+
+#workskin .twt .qtimgbox1 {
+  margin-top: -12px;
+  width: 227px;
+  min-height: 120px;
+  max-height: 300px;
+  border-radius: 10px;
+}
+
+#workskin .twt .twtimgboxqt1 {
+  margin-top: -12px;
+  width: 275px;
+  min-height: 120px;
+  max-height: 320px;
+  border-radius: 10px;
+}
+
+#workskin .twt .replyimgbox1 {
+  width: 245px;
+}
+
+#workskin .twt .twtimgbox1 {
+  width: 295px;
+}
+
+#workskin .twt .replyimgbox2a,
+#workskin .twt .twtimgbox2a,
+#workskin .twt .qtimgbox2a {
+  margin-top: -12px;
+  border-right: 4px solid transparent;
+  border-radius: 10px 0px 0px 10px;
+}
+
+#workskin .twt .replyimgbox2a {
+  width: 120px;
+  height: 132px;
+}
+
+#workskin .twt .twtimgbox2a {
+  width: 145px;
+  height: 190px;
+}
+
+#workskin .twt .replyimgbox2b,
+#workskin .twt .twtimgbox2b {
+  border-left: 4px solid transparent;
+  border-radius: 0px 10px 10px 0px;
+}
+
+#workskin .twt .replyimgbox2b {
+  margin-top: -150px;
+  margin-left: 121px;
+  width: 120px;
+  height: 132px;
+}
+
+#workskin .twt .twtimgbox2b {
+  margin-top: -208px;
+  margin-left: 147px;
+  width: 145px;
+  height: 190px;
+}
+
+#workskin .twt .replyimgbox3a,
+#workskin .twt .twtimgbox3a,
+#workskin .twt .qtimgbox3a {
+  border: 0px 0px 4px 4px solid transparent;
+  border-radius: 0px 10px 0px 0px;
+}
+
+#workskin .twt .replyimgbox3a {
+  margin-top: -150px;
+  margin-left: 124px;
+  width: 120px;
+  height: 63.5px;
+}
+
+#workskin .twt .twtimgbox3a {
+  margin-top: -208.5px;
+  margin-left: 150px;
+  width: 145px;
+  height: 93px;
+}
+
+#workskin .twt .replyimgbox3b,
+#workskin .twt .twtimgbox3b,
+#workskin .twt .qtimgbox3b {
+  margin-top: -13px;
+  border: 4px 0px 0px 4px solid transparent;
+  border-radius: 0px 0px 10px 0px;
+}
+
+#workskin .twt .twtimgbox3b {
+  margin-left: 150px;
+  width: 145px;
+  height: 93px;
+}
+
+#workskin .twt .replyimgbox3b {
+  margin-left: 124px;
+  width: 120px;
+  height: 63.5px;
+}
+
+#workskin .twt .replyimgbox4a,
+#workskin .twt .twtimgbox4a {
+  margin-top: -12px;
+  margin-bottom: 26px !important;
+  border: 0px 4px 4px 0px solid transparent;
+  border-radius: 10px 0px 0px 0px;
+}
+
+#workskin .twt .replyimgbox4a {
+  width: 120px;
+  height: 63.5px;
+}
+
+#workskin .twt .twtimgbox4a {
+  width: 145px;
+  height: 93px;
+}
+
+#workskin .twt .replyimgbox4b,
+#workskin .twt .twtimgbox4b {
+  margin-top: -21px;
+  border: 4px 4px 0px 0px solid transparent;
+  border-radius: 0px 0px 0px 10px;
+}
+
+#workskin .twt .replyimgbox4b {
+  width: 120px;
+  height: 63.5px;
+}
+
+#workskin .twt .twtimgbox4b {
+  width: 145px;
+  height: 93px;
+}
+
+#workskin .twt .imgcenA:hover,
+#workskin .twt .imgcenB:hover,
+#workskin .twt .imgcenC:hover {
+  opacity: 100%;
+  transition: .5s;
+}
+
+#workskin .twt .imgboxcenA,
+#workskin .twt .imgboxcenB,
+#workskin .twt .imgboxcenC {
+  background-image: url("https://i.ibb.co/w7P513P/censored.png");
+  background-repeat: repeat-y;
+  background-size: 100%;
+  margin-top: -12px;
+  width: 245px;
+  border-radius: 10px;
+}
+
+#workskin .twt .imgboxcenA {
+  height: 300px;
+}
+
+#workskin .twt .imgboxcenB {
+  height: 245px;
+}
+
+#workskin .twt .imgboxcenC {
+  height: 132px;
+}
+
+#workskin .twt .imgboxcenAsym,
+#workskin .twt .imgboxcenBsym,
+#workskin .twt .imgboxcenCsym {
+  width: 30px;
+  height: 30px;
+  background-image: url("https://i.ibb.co/4RKL0dJ/eye.png");
+  background-repeat: no-repeat;
+  background-size: 100%;
+  display: inline-block;
+  z-index: 1;
+  position: absolute;
+  left: 170px;
+}
+
+#workskin .twt .imgboxcenAsym {
+  margin-top: 75px;
+}
+
+#workskin .twt .imgboxcenBsym {
+  margin-top: 57px;
+}
+
+#workskin .twt .imgboxcenCsym {
+  margin-top: 9px;
+}
+
+#workskin .twt .imgboxcenAtext1,
+#workskin .twt .imgboxcenBtext1,
+#workskin .twt .imgboxcenCtext1,
+#workskin .twt .imgboxcenAtext2,
+#workskin .twt .imgboxcenBtext2,
+#workskin .twt .imgboxcenCtext2 {
+  left: 76px;
+  margin-right: 20px;
+  color: #ffffff;
+  font-size: 13px;
+  display: inline-block;
+  z-index: 1;
+  text-align: left;
+  position: absolute;
+  line-height: 1.2em;
+}
+
+#workskin .twt .imgboxcenAtext1 {
+  margin-top: 115px;
+  font-weight: bold;
+}
+
+#workskin .twt .imgboxcenBtext1 {
+  margin-top: 92px;
+  font-weight: bold;
+}
+
+#workskin .twt .imgboxcenCtext1 {
+  margin-top: 40px;
+  font-weight: bold;
+}
+
+#workskin .twt .imgboxcenAtext2 {
+  margin-top: 135px;
+}
+
+#workskin .twt .imgboxcenBtext2 {
+  margin-top: 112px;
+}
+
+#workskin .twt .imgboxcenCtext2 {
+  margin-top: 60px;
+}
+
+#workskin .twt .imgboxcenAbutton,
+#workskin .twt .imgboxcenBbutton,
+#workskin .twt .imgboxcenCbutton {
+  background: #000000;
+  border-radius: 25px;
+  height: 22px;
+  width: 53px;
+  display: inline-block;
+  z-index: 1;
+  position: absolute;
+  left: 243px;
+}
+
+#workskin .twt .imgboxcenAbutton {
+  margin-top: 185px;
+}
+
+#workskin .twt .imgboxcenBbutton {
+  margin-top: 152px;
+}
+
+#workskin .twt .imgboxcenCbutton {
+  margin-top: 100px;
+}
+
+#workskin .twt .imgboxcenbuttontext {
+  font-weight: bold;
+  color: #ffffff;
+  font-size: 13px;
+  display: inline-block;
+  z-index: 1;
+  position: absolute;
+  left: 9px;
+  top: 9px;
+}
+
+#workskin .twt .replyimg1,
+#workskin .twt .replyimg2a,
+#workskin .twt .replyimg2b,
+#workskin .twt .replyimg3a,
+#workskin .twt .replyimg3b,
+#workskin .twt .replyimg4a,
+#workskin .twt .replyimg4b,
+#workskin .twt .imgcenA,
+#workskin .twt .imgcenB,
+#workskin .twt .imgcenC,
+#workskin .twt .imgcen2a,
+#workskin .twt .imgcen2b,
+#workskin .twt .imgcen3a,
+#workskin .twt .imgcen3b,
+#workskin .twt .imgcen4a,
+#workskin .twt .imgcen4b,
+#workskin .twt .imgcen4c,
+#workskin .twt .imgcen4d,
+#workskin .twt .twtimg1,
+#workskin .twt .twtimg2a,
+#workskin .twt .twtimg2b,
+#workskin .twt .twtimg3a,
+#workskin .twt .twtimg3b,
+#workskin .twt .twtimg4a,
+#workskin .twt .twtimg4b,
+#workskin .twt .qtimg1,
+#workskin .twt .twtimgqt1 {
+  font-size: 0px;
+  display: block;
+  position: relative;
+  overflow: hidden;
+}
+
+#workskin .twt .replyimg1,
+#workskin .twt .twtimg1,
+#workskin .twt .qtimg1,
+#workskin .twt .twtimgqt1 {
+  margin-top: -20px;
+  margin-bottom: -10px;
+  border-radius: 10px;
+}
+
+#workskin .twt .replyimg1 {
+  min-width: 245px;
+  max-width: 290px;
+  min-height: 120px;
+}
+
+#workskin .twt .twtimg1 {
+  min-width: 300x;
+  min-height: 175px;
+}
+
+#workskin .twt .qtimg1 {
+  width: 227px;
+  min-height: 120px;
+}
+
+#workskin .twt .twtimgqt1 {
+  min-width: 275x;
+  min-height: 175px;
+}
+
+#workskin .twt .imgcenA,
+#workskin .twt .imgcenB,
+#workskin .twt .imgcenC {
+  margin-top: -1px;
+  margin-bottom: -10px;
+  opacity: 0%;
+  z-index: 2;
+}
+
+#workskin .twt .imgcenA {
+  min-width: 245px;
+  min-height: 300px;
+}
+
+#workskin .twt .imgcenB {
+  min-width: 247px;
+  min-height: 247px;
+}
+
+#workskin .twt .imgcenC {
+  min-width: 247px;
+  min-height: 134px;
+}
+
+#workskin .twt .replyimg2a,
+#workskin .twt .replyimg2b {
+  margin-top: -2px;
+  min-width: 122px;
+  max-width: 200px;
+  min-height: 134px;
+}
+
+#workskin .twt .replyimg3a,
+#workskin .twt .replyimg3b {
+  margin-top: -2px;
+  min-width: 122px;
+  max-width: 180px;
+  min-height: 70px;
+}
+
+#workskin .twt .replyimg4a,
+#workskin .twt .replyimg4b {
+  margin-top: -2px;
+  min-width: 122px;
+  max-width: 180px;
+  min-height: 70px;
+}
+
+#workskin .twt .imgcen2a,
+#workskin .twt .imgcen2b {
+  width: 120px;
+  height: 132px;
+}
+
+#workskin .twt .imgcen2a {
+  top: 1.1px;
+  margin-left: 0px;
+  border-right: .5px solid;
+}
+
+#workskin .twt .imgcen2b {
+  top: -131px;
+  margin-left: 121px;
+  border-left: 4px solid;
+}
+
+#workskin .twt .imgcen3a,
+#workskin .twt .imgcen3b,
+#workskin .twt .imgcen4a,
+#workskin .twt .imgcen4b,
+#workskin .twt .imgcen4c,
+#workskin .twt .imgcen4d {
+  width: 122px;
+  height: 67px;
+}
+
+#workskin .twt .imgcen3a {
+  top: -131px;
+  margin-left: 121px;
+  border-bottom: 4px solid;
+  border-left: 4px solid;
+}
+
+#workskin .twt .imgcen3b {
+  top: -139.5px;
+  margin-left: 121px;
+  border-top: 4px solid;
+  border-left: 4px solid;
+}
+
+#workskin .twt .imgcen4a {
+  top: .5px;
+  left: -1px;
+  border-bottom: 4px solid;
+  border-right: 4px solid;
+}
+
+#workskin .twt .imgcen4b {
+  top: -6px;
+  left: -2;
+  border-top: 4px solid;
+  border-right: 4px solid;
+}
+
+#workskin .twt .imgcen4c {
+  top: -142.5px;
+  margin-left: 121px;
+  border-bottom: 4px solid;
+  border-left: 4px solid;
+}
+
+#workskin .twt .imgcen4d {
+  top: -149px;
+  margin-left: 121px;
+  border-top: 4px solid;
+  border-left: 4px solid;
+}
+
+#workskin .twt .twtimg2a,
+#workskin .twt .twtimg2b {
+  margin-top: -2px;
+  min-width: 147px;
+  min-height: 192px;
+}
+
+#workskin .twt .twtimg3a,
+#workskin .twt .twtimg3b {
+  margin-top: -2px;
+  min-width: 147px;
+  min-height: 95px;
+}
+
+#workskin .twt .twtimg4a,
+#workskin .twt .twtimg4b {
+  margin-top: -2px;
+  min-width: 147px;
+  min-height: 95px;
+}
+
+#workskin .twt .priv,
+#workskin .twt .verified {
+  display: inline-block;
+  height: 12px;
+  width: 12px;
+  vertical-align: bottom;
+  margin-top: -3px;
+  margin-right: 2px;
+  background-repeat: no-repeat;
+  background-size: 100%;
+}
+
+#workskin .twt .headerdm .priv,
+#workskin .twt .headerdm .verified {
+  height: 14px;
+  width: 14px;
+  margin-bottom: -10px;
+}
+
+#workskin .twt .promoted,
+#workskin .twt .link1,
+#workskin .twt .loc {
+  display: inline-block;
+  height: 13px;
+  width: 13px;
+  margin-right: 3px;
+  vertical-align: bottom;
+  background-repeat: no-repeat;
+  background-size: 100%;
+}
+
+#workskin .twt .dark .twtfooter,
+#workskin .twt .dark .headerdm,
+#workskin .twt .dark .footer,
+#workskin .twt .dark .dmfooterblocked {
+  border-color: #2F3336;
+  background: #000000;
+}
+
+#workskin .twt .dark .bg1,
+#workskin .twt .dark .bg2,
+#workskin .twt .dark .bg3 {
+  background: #000000;
+  color: #D9D9D9;
+  border-color: #2F3336;
+}
+
+#workskin .twt .dark hr.line {
+  background-color: #2F3336;
+}
+
+#workskin .twt .dark .dmfooter {
+  background: #000000;
+}
+
+#workskin .twt .dark .headerbutton1 {
+  background-image: url("https://i.ibb.co/QYSbrH1/arrow1.png");
+}
+
+#workskin .twt .dark .headerbutton4 {
+  background-image: url("https://i.ibb.co/zrhSNG6/info.png");
+}
+
+#workskin .twt .dark .headertext,
+#workskin .twt .dark .headerdmtext {
+  color: #D9D9D9;
+}
+
+#workskin .twt .dark .footerbutton6 {
+  background-image: url("https://i.ibb.co/t2bXLLy/photo.png");
+}
+
+#workskin .twt .dark .dmfooterbar {
+  background: #21282E;
+}
+
+#workskin .twt .dark .dmfooterbartext {
+  color: #989A9D;
+}
+
+#workskin .twt .dark .dmfooterbutton1 {
+  background-image: url("https://i.ibb.co/18X0644/dmbar1.png");
+}
+
+#workskin .twt .dark .dmfooterbutton2 {
+  background-image: url("https://i.ibb.co/KrPxHLZ/dmbar2.png");
+}
+
+#workskin .twt .dark .dmfooterbutton3 {
+  background-image: url("https://i.ibb.co/CW8MZSG/dmbar3.png");
+}
+
+#workskin .twt .dark .twtfootertext,
+#workskin .twt .dark .replyingto {
+  color: #526472;
+}
+
+#workskin .twt .dark .replydots,
+#workskin .twt .dark .twtdots {
+  background-image: url("https://i.ibb.co/jfpg8Bk/dotsblack.png");
+}
+
+#workskin .twt .dark .replyvertical1,
+#workskin .twt .dark .replyvertical2,
+#workskin .twt .dark .replyvertical3,
+#workskin .twt .dark .replyvertical4,
+#workskin .twt .dark .replyvertical5,
+#workskin .twt .dark .verticalblocked {
+  border-color: #2F3336;
+}
+
+#workskin .twt .dark .replybutton1a,
+#workskin .twt .dark .twtbutton1a {
+  background-image: url("https://i.ibb.co/qW67f8L/reply1.png");
+}
+
+#workskin .twt .dark .replybutton1b,
+#workskin .twt .dark .twtbutton1b {
+  background-image: url("https://i.ibb.co/DbJqyj3/reply2.png");
+}
+
+#workskin .twt .dark .replybutton2a,
+#workskin .twt .dark .twtbutton2a {
+  background-image: url("https://i.ibb.co/zSJCbZW/rt1.png");
+}
+
+#workskin .twt .dark .replybutton2b,
+#workskin .twt .dark .twtbutton2b {
+  background-image: url("https://i.ibb.co/M1Shdpr/rt2.png");
+}
+
+#workskin .twt .dark .replybutton2c,
+#workskin .twt .dark .twtbutton2c {
+  background-image: url("https://i.ibb.co/crYDXtY/rt3.png");
+}
+
+#workskin .twt .dark .replybutton3a,
+#workskin .twt .dark .twtbutton3a {
+  background-image: url("https://i.ibb.co/Tq0w9DS/like1.png");
+}
+
+#workskin .twt .dark .replybutton3b,
+#workskin .twt .dark .twtbutton3b {
+  background-image: url("https://i.ibb.co/f2gshp4/like2.png");
+}
+
+#workskin .twt .dark .replybutton4,
+#workskin .twt .dark .twtbutton4 {
+  background-image: url("https://i.ibb.co/Btn8236/share.png");
+}
+
+#workskin .twt .dark .reply1a,
+#workskin .twt .dark .reply2a,
+#workskin .twt .dark .reply3a,
+#workskin .twt .dark .recent {
+  color: #7C838A;
+}
+
+#workskin .twt .dark .reply1b,
+#workskin .twt .dark .reply2b {
+  color: #25282B;
+}
+
+#workskin .twt .dark .replyqtbox,
+#workskin .twt .dark .twtqtbox {
+  border-color: #202327;
+}
+
+#workskin .twt .dark .mutedcontent,
+#workskin .twt .dark .replyhandle,
+#workskin .twt .dark .dmfooterblocked,
+#workskin .twt .dark .blockedcontent,
+#workskin .twt .dark .twtblockedcontent {
+  color: #7D838B;
+}
+
+#workskin .twt .dark .mutedview {
+  color: #000000;
+}
+
+#workskin .twt .blue .twtcirclebox1,
+#workskin .twt .dark .twtcirclebox1 {
+  background: #012219;
+}
+
+#workskin .twt .dark .pollvotes {
+  color: #7C848A;
+}
+
+#workskin .twt .dark .pollbarwinner,
+#workskin .twt .dark .twtpollbarwinner {
+  border-color: #115B8C;
+  background: #115B8C;
+}
+
+#workskin .twt .dark .pollbarothers,
+#workskin .twt .dark .twtpollbarothers {
+  border-color: #3C5465;
+  background: #3C5465;
+}
+
+#workskin .twt .dark .pollbarwin25,
+#workskin .twt .dark .pollbarwin50,
+#workskin .twt .dark .pollbarwin75,
+#workskin .twt .dark .pollbarwin100,
+#workskin .twt .dark .twtpollbarwin25,
+#workskin .twt .dark .twtpollbarwin50,
+#workskin .twt .dark .twtpollbarwin75,
+#workskin .twt .dark .twtpollbarwin100 {
+  background: #115B8C;
+}
+
+#workskin .twt .dark .pollbarlos25,
+#workskin .twt .dark .pollbarlos50,
+#workskin .twt .dark .twtpollbarlos25,
+#workskin .twt .dark .twtpollbarlos50 {
+  background: #3C5465;
+}
+
+#workskin .twt .dark .imgcen2a,
+#workskin .twt .dark .imgcen2b,
+#workskin .twt .dark .imgcen3a,
+#workskin .twt .dark .imgcen3b,
+#workskin .twt .dark .imgcen4a,
+#workskin .twt .dark .imgcen4b,
+#workskin .twt .dark .imgcen4c,
+#workskin .twt .dark .imgcen4d,
+#workskin .twt .dark .icon {
+  border-color: #000000;
+}
+
+#workskin .twt .dark .twttime,
+#workskin .twt .dark .twttext {
+  color: #7C8488;
+}
+
+#workskin .twt .blue .dmreceived1,
+#workskin .twt .blue .dmreceived2,
+#workskin .twt .dark .dmreceived1,
+#workskin .twt .dark .dmreceived2 {
+  background: #242E37;
+  color: #D9D9DB;
+}
+
+#workskin .twt .dark .dmtimestampsent,
+#workskin .twt .dark .dmtimestampreceived {
+  color: #7F8388;
+}
+
+#workskin .twt .dark .dmaddreactionsmall,
+#workskin .twt .dark .dmaddreactionbig {
+  background-image: url("https://i.ibb.co/T0WcVcy/reaction.png");
+}
+
+#workskin .twt .dark .dmreactiontext {
+  color: #BCC9D0;
+}
+
+#workskin .twt .dark .dmreactionborder {
+  border-color: #3F515D;
+}
+
+#workskin .twt .dark .dmdate {
+  color: #BDBDBD;
+}
+
+#workskin .twt .dark .twtcantreply {
+  background: #051C2A;
+}
+
+#workskin .twt .dark .end2 {
+  background: #313234;
+}
+
+#workskin .twt .dark .blockedbox,
+#workskin .twt .dark .qtdeleted,
+#workskin .twt .dark .twtqtdeleted,
+#workskin .twt .dark .deletedbox,
+#workskin .twt .dark .mutedbox {
+  background: #16181C;
+  border-color: #202327;
+}
+
+#workskin .twt .dark .priv {
+  background-image: url("https://i.ibb.co/Bgk9kPJ/priv.png");
+}
+
+#workskin .twt .dark .verified {
+  background-image: url("https://i.ibb.co/WkLChmb/verified.png");
+}
+
+#workskin .twt .dark .promoted {
+  background-image: url("https://i.ibb.co/WGr09rW/promoted.png");
+  margin-bottom: 3px !important;
+}
+
+#workskin .twt .blue .twtfooter,
+#workskin .twt .blue .headerdm,
+#workskin .twt .blue .footer,
+#workskin .twt .blue .dmfooterblocked {
+  border-color: #39434E;
+  background: #16202A;
+}
+
+#workskin .twt .blue .bg1,
+#workskin .twt .blue .bg2,
+#workskin .twt .blue .bg3 {
+  background: #16202A;
+  color: #FEFFFF;
+  border-color: #39434E;
+}
+
+#workskin .twt .blue hr.line,
+#workskin .twt .blue .end2 {
+  background-color: #39434E;
+}
+
+#workskin .twt .blue .dmfooter {
+  background: #16202A;
+}
+
+#workskin .twt .blue .headerbutton1 {
+  background-image: url("https://i.ibb.co/RPnzkcC/arrow1.png");
+}
+
+#workskin .twt .blue .headerbutton4 {
+  background-image: url("https://i.ibb.co/pfdrPrP/info.png");
+}
+
+#workskin .twt .blue .headertext,
+#workskin .twt .blue .headerdmtext {
+  color: #D9D9D9;
+}
+
+#workskin .twt .blue .footerbutton6 {
+  background-image: url("https://i.ibb.co/q9Jn835/photo.png");
+}
+
+#workskin .twt .blue .dmfooterbar {
+  background: #29363F;
+}
+
+#workskin .twt .blue .dmfooterbartext {
+  color: #B4B7BC;
+}
+
+#workskin .twt .blue .dmfooterbutton1 {
+  background-image: url("https://i.ibb.co/xMDkjPG/dmbar1.png");
+}
+
+#workskin .twt .blue .dmfooterbutton2 {
+  background-image: url("https://i.ibb.co/G2SSGSK/dmbar2.png");
+}
+
+#workskin .twt .blue .dmfooterbutton3 {
+  background-image: url("https://i.ibb.co/6tLqdCH/dmbar3.png");
+}
+
+#workskin .twt .blue .twtfootertext,
+#workskin .twt .blue .replyingto {
+  color: #8699A5;
+}
+
+#workskin .twt .blue .replydots,
+#workskin .twt .blue .twtdots {
+  background-image: url("https://i.ibb.co/hYC0G1s/dotsblue.png");
+}
+
+#workskin .twt .blue .replyvertical1,
+#workskin .twt .blue .replyvertical2,
+#workskin .twt .blue .replyvertical3,
+#workskin .twt .blue .replyvertical4,
+#workskin .twt .blue .replyvertical5,
+#workskin .twt .blue .verticalblocked {
+  border-color: #39434E;
+}
+
+#workskin .twt .blue .replybutton1a,
+#workskin .twt .blue .twtbutton1a {
+  background-image: url("https://i.ibb.co/bgjvjMC/reply1.png");
+}
+
+#workskin .twt .blue .replybutton1b,
+#workskin .twt .blue .twtbutton1b {
+  background-image: url("https://i.ibb.co/VVgFMJv/reply2.png");
+}
+
+#workskin .twt .blue .replybutton2a,
+#workskin .twt .blue .twtbutton2a {
+  background-image: url("https://i.ibb.co/42szZFy/rt1.png");
+}
+
+#workskin .twt .blue .replybutton2b,
+#workskin .twt .blue .twtbutton2b {
+  background-image: url("https://i.ibb.co/fx35kdY/rt2.png");
+}
+
+#workskin .twt .blue .replybutton2c,
+#workskin .twt .blue .twtbutton2c {
+  background-image: url("https://i.ibb.co/0nD8fDW/rt3.png");
+}
+
+#workskin .twt .blue .replybutton3a,
+#workskin .twt .blue .twtbutton3a {
+  background-image: url("https://i.ibb.co/bXJhxLB/like1.png");
+}
+
+#workskin .twt .blue .replybutton3b,
+#workskin .twt .blue .twtbutton3b {
+  background-image: url("https://i.ibb.co/w0Sk4F1/like2.png");
+}
+
+#workskin .twt .blue .replybutton4,
+#workskin .twt .blue .twtbutton4 {
+  background-image: url("https://i.ibb.co/8MNwKQ7/share.png");
+}
+
+#workskin .twt .blue .reply1a,
+#workskin .twt .blue .reply2a,
+#workskin .twt .blue .reply3a,
+#workskin .twt .blue .recent {
+  color: #8799A5;
+}
+
+#workskin .twt .blue .reply1b,
+#workskin .twt .blue .reply2b {
+  color: #384451;
+}
+
+#workskin .twt .blue .replyqtbox,
+#workskin .twt .blue .twtqtbox {
+  border-color: #38434E;
+}
+
+#workskin .twt .blue .mutedcontent,
+#workskin .twt .blue .replyhandle,
+#workskin .twt .blue .dmfooterblocked,
+#workskin .twt .blue .blockedcontent,
+#workskin .twt .blue .twtblockedcontent,
+#workskin .twt .blue .mutedview {
+  color: #8799A5;
+}
+
+#workskin .twt .blue .pollvotes {
+  color: #8799A5;
+}
+
+#workskin .twt .blue .pollbarwinner,
+#workskin .twt .blue .twtpollbarwinner {
+  border-color: #1B689E;
+  background: #1B689E;
+}
+
+#workskin .twt .blue .pollbarothers,
+#workskin .twt .blue .twtpollbarothers {
+  border-color: #3D5466;
+  background: #3D5466;
+}
+
+#workskin .twt .blue .pollbarwin25,
+#workskin .twt .blue .pollbarwin50,
+#workskin .twt .blue .pollbarwin75,
+#workskin .twt .blue .pollbarwin100,
+#workskin .twt .blue .twtpollbarwin25,
+#workskin .twt .blue .twtpollbarwin50,
+#workskin .twt .blue .twtpollbarwin75,
+#workskin .twt .blue .twtpollbarwin100 {
+  background: #1B689E;
+}
+
+#workskin .twt .blue .pollbarlos25,
+#workskin .twt .blue .pollbarlos50,
+#workskin .twt .blue .twtpollbarlos25,
+#workskin .twt .blue .twtpollbarlos50 {
+  background: #3D5466;
+}
+
+#workskin .twt .blue .imgcen2a,
+#workskin .twt .blue .imgcen2b,
+#workskin .twt .blue .imgcen3a,
+#workskin .twt .blue .imgcen3b,
+#workskin .twt .blue .imgcen4a,
+#workskin .twt .blue .imgcen4b,
+#workskin .twt .blue .imgcen4c,
+#workskin .twt .blue .imgcen4d,
+#workskin .twt .blue .profileicon,
+#workskin .twt .blue .icon {
+  border-color: #16202A;
+}
+
+#workskin .twt .blue .twttime,
+#workskin .twt .blue .twttext {
+  color: #8999A3;
+}
+
+#workskin .twt .blue .dmtimestampsent,
+#workskin .twt .blue .dmtimestampreceived {
+  color: #8799A6;
+}
+
+#workskin .twt .blue .dmaddreactionsmall,
+#workskin .twt .blue .dmaddreactionbig {
+  background-image: url("https://i.ibb.co/PwZS3Bk/reaction.png");
+}
+
+#workskin .twt .blue .dmreactiontext {
+  color: #B9CAD2;
+}
+
+#workskin .twt .blue .dmreactionborder {
+  border-color: #3F525D;
+}
+
+#workskin .twt .blue .twtcantreply {
+  background: #153043;
+}
+
+#workskin .twt .blue .blockedbox,
+#workskin .twt .blue .qtdeleted,
+#workskin .twt .blue .twtqtdeleted,
+#workskin .twt .blue .deletedbox,
+#workskin .twt .blue .mutedbox {
+  background: #182430;
+  border-color: #202327;
+}
+
+#workskin .twt .blue .priv {
+  background-image: url("https://i.ibb.co/MVks4TW/priv.png");
+}
+
+#workskin .twt .blue .verified {
+  background-image: url("https://i.ibb.co/MPf16Bb/verified.png");
+}
+
+#workskin .twt .blue .promoted {
+  background-image: url("https://i.ibb.co/C1Ys1Sw/promoted.png");
+  margin-bottom: 3px !important;
+}
+
+#workskin .twt .light .twtfooter,
+#workskin .twt .light .headerdm,
+#workskin .twt .light .footer,
+#workskin .twt .light .dmfooterblocked {
+  border-color: #D4D8DB;
+  background: #ffffff;
+}
+
+#workskin .twt .light .bg1,
+#workskin .twt .light .bg2,
+#workskin .twt .light .bg3 {
+  background: #ffffff;
+  color: #000000;
+  border-color: #D4D8DB;
+}
+
+#workskin .twt .light hr.line,
+#workskin .twt .light .end2 {
+  background-color: #D4D8DB;
+}
+
+#workskin .twt .light .dmfooter {
+  background: #ffffff;
+}
+
+#workskin .twt .light .headerbutton1 {
+  background-image: url("https://i.ibb.co/R2LsDKg/arrow1.png");
+}
+
+#workskin .twt .light .headerbutton4 {
+  background-image: url("https://i.ibb.co/PF8C3cZ/info.png");
+}
+
+#workskin .twt .light .headertext,
+#workskin .twt .light .headerdmtext {
+  color: #000000;
+}
+
+#workskin .twt .light .dmfooterbartext,
+#workskin .twt .light .twtfootertext,
+#workskin .twt .light .replyingto,
+#workskin .twt .light .reply1a,
+#workskin .twt .light .reply2a,
+#workskin .twt .light .reply3a,
+#workskin .twt .light .mutedcontent,
+#workskin .twt .light .replyhandle,
+#workskin .twt .light .dmfooterblocked,
+#workskin .twt .light .blockedcontent,
+#workskin .twt .light .twtblockedcontent,
+#workskin .twt .light .pollvotes,
+#workskin .twt .light .mutedview,
+#workskin .twt .light .twttime,
+#workskin .twt .light .twttext,
+#workskin .twt .light .dmtimestampsent,
+#workskin .twt .light .dmtimestampreceived,
+#workskin .twt .light .dmreactiontext {
+  color: #526472;
+}
+
+#workskin .twt .light .footerbutton6 {
+  background-image: url("https://i.ibb.co/TvsrQZd/photo.png");
+}
+
+#workskin .twt .light .dmfooterbar {
+  background: #EFF3F4;
+}
+
+#workskin .twt .light .dmfooterbutton1 {
+  background-image: url("https://i.ibb.co/t25KrhW/dmbar1.png");
+}
+
+#workskin .twt .light .dmfooterbutton2 {
+  background-image: url("https://i.ibb.co/J5zWQjp/dmbar2.png");
+}
+
+#workskin .twt .light .dmfooterbutton3 {
+  background-image: url("https://i.ibb.co/XLdk8tb/dmbar3.png");
+}
+
+#workskin .twt .light .replydots,
+#workskin .twt .light .twtdots {
+  background-image: url("https://i.ibb.co/WPp0gWK/dotslight.png");
+}
+
+#workskin .twt .light .replyvertical1,
+#workskin .twt .light .replyvertical2,
+#workskin .twt .light .replyvertical3,
+#workskin .twt .light .replyvertical4,
+#workskin .twt .light .replyvertical5,
+#workskin .twt .light .verticalblocked {
+  border-color: #D4D8DB;
+}
+
+#workskin .twt .light .replybutton1a,
+#workskin .twt .light .twtbutton1a {
+  background-image: url("https://i.ibb.co/CtJxPLy/reply1.png");
+}
+
+#workskin .twt .light .replybutton1b,
+#workskin .twt .light .twtbutton1b {
+  background-image: url("https://i.ibb.co/qdbZHCB/reply2.png");
+}
+
+#workskin .twt .light .replybutton2a,
+#workskin .twt .light .twtbutton2a {
+  background-image: url("https://i.ibb.co/3h5MH3J/rt1.png");
+}
+
+#workskin .twt .light .replybutton2b,
+#workskin .twt .light .twtbutton2b {
+  background-image: url("https://i.ibb.co/SwRHT94/rt2.png");
+}
+
+#workskin .twt .light .replybutton2c,
+#workskin .twt .light .twtbutton2c {
+  background-image: url("https://i.ibb.co/KG2r3RW/rt3.png");
+}
+
+#workskin .twt .light .replybutton3a,
+#workskin .twt .light .twtbutton3a {
+  background-image: url("https://i.ibb.co/VYchGQv/like1.png");
+}
+
+#workskin .twt .light .replybutton3b,
+#workskin .twt .light .twtbutton3b {
+  background-image: url("https://i.ibb.co/sVWHf7X/like2.png");
+}
+
+#workskin .twt .light .replybutton4,
+#workskin .twt .light .twtbutton4 {
+  background-image: url("https://i.ibb.co/s1jyfST/share.png");
+}
+
+#workskin .twt .light .reply1b,
+#workskin .twt .light .reply2b {
+  color: #D4D8DB;
+}
+
+#workskin .twt .light .replyqtbox,
+#workskin .twt .light .twtqtbox {
+  border-color: #D3D8DB;
+}
+
+#workskin .twt .light .twtcirclebox1 {
+  background: #ECFFF9;
+}
+
+#workskin .twt .light .pollbarwinner,
+#workskin .twt .light .twtpollbarwinner {
+  border-color: #7BC5F6;
+  background: #7BC5F6;
+}
+
+#workskin .twt .light .pollbarothers,
+#workskin .twt .light .twtpollbarothers {
+  border-color: #D0D9DE;
+  background: #D0D9DE;
+}
+
+#workskin .twt .light .pollbarwin25,
+#workskin .twt .light .pollbarwin50,
+#workskin .twt .light .pollbarwin75,
+#workskin .twt .light .pollbarwin100,
+#workskin .twt .light .twtpollbarwin25,
+#workskin .twt .light .twtpollbarwin50,
+#workskin .twt .light .twtpollbarwin75,
+#workskin .twt .light .twtpollbarwin100 {
+  background: #7BC5F6;
+}
+
+#workskin .twt .light .pollbarlos25,
+#workskin .twt .light .pollbarlos50,
+#workskin .twt .light .twtpollbarlos25,
+#workskin .twt .light .twtpollbarlos50 {
+  background: #D0D9DE;
+}
+
+#workskin .twt .light .imgcen2a,
+#workskin .twt .light .imgcen2b,
+#workskin .twt .light .imgcen3a,
+#workskin .twt .light .imgcen3b,
+#workskin .twt .light .imgcen4a,
+#workskin .twt .light .imgcen4b,
+#workskin .twt .light .imgcen4c,
+#workskin .twt .light .imgcen4d,
+#workskin .twt .light .icon {
+  border-color: #ffffff;
+}
+
+#workskin .twt .light .dmreceived1,
+#workskin .twt .light .dmreceived2 {
+  background: #EFF3F4;
+  color: #000000;
+}
+
+#workskin .twt .light .dmaddreactionsmall,
+#workskin .twt .light .dmaddreactionbig {
+  background-image: url("https://i.ibb.co/988Hfxv/reaction.png");
+}
+
+#workskin .twt .light .dmreactionborder {
+  border-color: #D0D9DE;
+}
+
+#workskin .twt .light .dmdate {
+  color: #2F3237;
+}
+
+#workskin .twt .light .twtcantreply {
+  background: #EBFAFF;
+}
+
+#workskin .twt .light .blockedbox,
+#workskin .twt .light .qtdeleted,
+#workskin .twt .light .twtqtdeleted,
+#workskin .twt .light .deletedbox,
+#workskin .twt .light .mutedbox {
+  background: #F7F9F8;
+  border-color: #D3D8DB;
+}
+
+#workskin .twt .light .priv {
+  background-image: url("https://i.ibb.co/Jq0tkwt/priv.png");
+}
+
+#workskin .twt .light .verified {
+  background-image: url("https://i.ibb.co/vcSWx5Y/verified.png");
+}
+
+#workskin .twt .light .promoted {
+  background-image: url("https://i.ibb.co/FqGTt08/promoted.png");
+  margin-bottom: 3px !important;
+}
+</style><style id="xcss">
+/* Censored image on the MAIN tweet (add at the end of your work skin) */
+#workskin .twt .twtcontent .imgboxcenA,#workskin .twt .twtcontent .imgboxcenB{width:295px}
+#workskin .twt .twtcontent .imgboxcenA{height:360px}
+#workskin .twt .twtcontent .imgboxcenB{height:295px}
+#workskin .twt .twtcontent .imgcenA{min-width:295px;min-height:360px}
+#workskin .twt .twtcontent .imgcenB{min-width:297px;min-height:297px}
+#workskin .twt .twtcontent .imgboxcenAsym,#workskin .twt .twtcontent .imgboxcenBsym{left:144px}
+#workskin .twt .twtcontent .imgboxcenAtext1,#workskin .twt .twtcontent .imgboxcenAtext2,#workskin .twt .twtcontent .imgboxcenBtext1,#workskin .twt .twtcontent .imgboxcenBtext2{left:50px;margin-right:46px}
+#workskin .twt .twtcontent .imgboxcenAbutton,#workskin .twt .twtcontent .imgboxcenBbutton{left:242px}
+#workskin .twt .twtcontent .imgboxcenAsym{margin-top:105px}
+#workskin .twt .twtcontent .imgboxcenAtext1{margin-top:145px}
+#workskin .twt .twtcontent .imgboxcenAtext2{margin-top:165px}
+#workskin .twt .twtcontent .imgboxcenAbutton{margin-top:215px}
+#workskin .twt .twtcontent .imgboxcenBsym{margin-top:82px}
+#workskin .twt .twtcontent .imgboxcenBtext1{margin-top:117px}
+#workskin .twt .twtcontent .imgboxcenBtext2{margin-top:137px}
+#workskin .twt .twtcontent .imgboxcenBbutton{margin-top:177px}
+</style></head><body>
+<h1>Twitter work skin generator</h1>
+<details open style="border:1px solid #8886;border-radius:8px;padding:6px 10px;margin:8px 0"><summary style="cursor:pointer;font-weight:600">📌 Note (tap to show/hide)</summary><p style="font-size:14px;margin:6px 0">Photos only show up on AO3. The preview here may show blank images, but the copied HTML is fine.</p></details>
+<label>Theme<select id="theme"><option>light</option><option>dark</option><option>blue</option></select></label>
+<label class="c"><input type="checkbox" id="auto" checked> Make @mentions, #hashtags and links blue</label>
+<fieldset><legend>👥 Saved characters</legend><button id="cht">Show characters</button><div id="chl" hidden></div><div id="chn"><label>Name<input type="text" name="cn"></label><label>Handle<input type="text" name="ch"></label><label>Icon URL<input type="text" name="ci"></label><label class="c"><input type="checkbox" name="cv"> verified</label><label class="c"><input type="checkbox" name="cp"> private (lock)</label></div><button id="chs">Save character</button><button id="chm">Save from main tweet</button></fieldset>
+<fieldset><legend>💬 Saved tweets (for quoting)</legend><div id="twl"></div><button id="tws">Save main tweet</button></fieldset>
+<fieldset><legend>📁 Projects</legend><label>Project name<input type="text" id="pjn" placeholder="e.g. Chapter 3 group chat"></label><button id="pjs">Save as project</button><div id="pjl"></div><small>Saving with a name that already exists updates it. Loading a project replaces your current work, so save it first.</small></fieldset>
+<div class="tabs"><button data-t="tw" class="on">Tweet</button><button data-t="dm">DM</button></div>
+<div id="tw"><fieldset><legend>Main tweet</legend><div id="main"></div></fieldset>
+<fieldset><legend>Replies (<span id="rcnt">0</span>)</legend><details><summary>✨ Reply helper (optional)</summary><label>How many<select id="gn"><option>3</option><option>5</option><option>8</option></select></label><label>Vibe (for the AI prompt)<select id="gv"><option>mixed</option><option>supportive</option><option>funny</option><option>chaotic</option><option>sarcastic</option></select></label><label>Notes for the AI (optional)<textarea id="gx" placeholder="e.g. the day after the finale, fans are emotional"></textarea></label><label class="c"><input type="checkbox" id="gch"> include my saved characters in the prompt</label><label class="c"><input type="checkbox" id="grp"> replace existing replies</label><p><b>Random, no AI</b></p><button id="grd">Random replies (instant)</button><p><b>With ChatGPT or any AI</b></p><button id="gcp">Copy prompt</button><textarea id="gpr" readonly style="height:70px;font:11px monospace" placeholder="The prompt appears here after you tap Copy prompt"></textarea><label>Paste the AI’s answer here<textarea id="gin"></textarea></label><button id="gim">Import replies</button><small id="gst" style="display:block"></small></details><div id="reps"></div><button id="addr">+ Add reply</button></fieldset></div>
+<div id="dm" hidden><fieldset><legend>Chat</legend><div id="dmset"></div></fieldset>
+<fieldset><legend>Messages (<span id="mcnt">0</span>)</legend><div id="msgs"></div><button id="addm">+ Add message</button></fieldset></div>
+<h3>Preview</h3><div id="pv"><div id="workskin"></div></div>
+<h3>HTML for AO3</h3><textarea id="out" readonly></textarea><button id="copy">Copy HTML</button><button id="reset">Start over</button>
+<details><summary>Extra CSS for a censored image on the main tweet</summary><p style="font-size:13px">Paste this at the end of your work skin, only if you use the censored main-tweet image.</p><textarea id="xc" readonly style="height:120px;font:11px monospace"></textarea><button id="cx">Copy CSS</button></details>
+<details><summary>💾 Backup and restore</summary><p style="font-size:13px">Tap Create to copy a backup of your work, saved characters and saved tweets. Paste it into a note to keep it. To restore, paste it back into the box below and tap Restore.</p><textarea id="bk" style="height:100px;font:11px monospace"></textarea><button id="bkc">Create &amp; copy backup</button><button id="bkr">Restore from text</button></details>
+<script>
+const $=s=>document.querySelector(s),A=s=>String(s??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;'),
+E=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'),T=s=>E(s).replace(/\n/g,'<br>');
+const I=(n,l,d='')=>`<label>${l}<input type="text" name="${n}" value="${A(d)}"></label>`,
+X=(n,l,d='')=>`<label>${l}<textarea name="${n}">${E(d)}</textarea></label>`,
+C=(n,l,d)=>`<label class="c"><input type="checkbox" name="${n}"${d?' checked':''}> ${l}</label>`,
+S=(n,l,o,d)=>`<label>${l}<select name="${n}">${o.map(x=>`<option value="${x[0]}"${x[0]==d?' selected':''}>${x[1]}</option>`).join('')}</select></label>`;
+const IC='https://s3.amazonaws.com/otw-ao3-icons/icons/16557534/standard.jpg?1668283636';
+let CH=[];try{CH=JSON.parse(localStorage.getItem('twtchars1'))||[]}catch(e){}
+const chOpts=()=>'<option value="">Use a saved character…</option>'+CH.map((c,i)=>`<option value="${i}">${E(c.name)} ${E(c.handle)}</option>`).join(''),PK=()=>`<label>Saved character<select class="pick">${chOpts()}</select></label>`;
+let TW=[];try{TW=JSON.parse(localStorage.getItem('twttweets1'))||[]}catch(e){}
+const twOpts=()=>'<option value="">Use a saved tweet…</option>'+TW.map((t,i)=>`<option value="${i}">${E(t.handle)}: ${E(t.text.slice(0,30))}</option>`).join(''),TPK=()=>`<label>Saved tweet<select class="tpick">${twOpts()}</select></label>`;
+function twRender(){cs();try{localStorage.setItem('twttweets1',JSON.stringify(TW))}catch(e){}$('#twl').innerHTML=TW.map((t,i)=>`<div style="font-size:14px;margin:4px 0">${E(t.handle)}: ${E(t.text.slice(0,30))} <button class="tr" data-i="${i}">Remove</button></div>`).join('')||'<small>None saved yet.</small>';document.querySelectorAll('.tpick').forEach(s=>s.innerHTML=twOpts())}
+$('#tws').onclick=()=>{const m=rows('#main')[0];if(!m.text.trim())return;TW.push({name:m.name,handle:m.handle,icon:m.icon,text:m.text,img:(m.imgs||'').split('\n')[0].trim()});twRender()};
+document.addEventListener('click',e=>{const t=e.target;if(t.classList&&t.classList.contains('tr')){TW.splice(+t.dataset.i,1);twRender()}});
+document.addEventListener('change',e=>{const t=e.target;if(!t.classList||!t.classList.contains('tpick')||t.value==='')return;const w=TW[+t.value],b=$('#main');if(!w)return;const set=(n,v)=>{const el=b.querySelector('[name='+n+']');if(el)el.value=v};set('qn',w.name);set('qh',w.handle+' · 1h');set('qi',w.icon);set('qtext',w.text);set('qimg',w.img||'');t.value='';gen()});
+function chRender(){cs();try{localStorage.setItem('twtchars1',JSON.stringify(CH))}catch(e){}$('#chl').innerHTML=CH.map((c,i)=>`<div style="font-size:14px;margin:4px 0">${E(c.name)} · ${E(c.handle)} <button class="cr" data-i="${i}">Remove</button></div>`).join('')||'<small>None saved yet.</small>';document.querySelectorAll('.pick').forEach(s=>s.innerHTML=chOpts());chLabel()}
+$('#chs').onclick=()=>{const g=n=>$('#chn [name='+n+']'),c={name:g('cn').value.trim(),handle:g('ch').value.trim(),icon:g('ci').value.trim(),ver:g('cv').checked,priv:g('cp').checked};if(!c.name&&!c.handle)return;CH.push(c);['cn','ch','ci'].forEach(n=>g(n).value='');chRender()};
+$('#chm').onclick=()=>{const m=rows('#main')[0];CH.push({name:m.name,handle:m.handle,icon:m.icon,ver:m.ver,priv:m.priv});chRender()};
+document.addEventListener('click',e=>{const t=e.target;if(t.classList&&t.classList.contains('cr')){CH.splice(+t.dataset.i,1);chRender()}});
+document.addEventListener('change',e=>{const t=e.target;if(!t.classList||!t.classList.contains('pick')||t.value==='')return;const c=CH[+t.value],b=t.closest('.row')||t.closest('#main')||t.closest('#dmset');if(!c||!b)return;const mp=b.querySelector('[name=n]')?{n:'name',av:'icon'}:b.querySelector('[name=me]')?{me:'name',hicon:'icon'}:{name:'name',handle:'handle',icon:'icon',ver:'ver',priv:'priv'};for(const k in mp){const el=b.querySelector('[name='+k+']');if(!el)continue;const v=c[mp[k]];if(el.type=='checkbox')el.checked=!!v;else el.value=v||''}t.value='';gen()});
+$('#main').innerHTML=PK()+I('name','Name','tai')+I('handle','Handle','@wanningzinho')+I('icon','Icon URL',IC)+C('ver','verified')+C('priv','private (lock)')+C('promo','promoted')+C('circ','Twitter Circle notice')+X('text','Tweet text','Oh hey this is a tweet!')+X('imgs','Image URLs (one per line, max 4)')+C('cens','censored image (first image only; needs the extra CSS below)')+S('cr','Censored image shape',[['B','square'],['A','portrait']],'B')+I('time','Time','8:23 AM · 11 May 23')+I('rt','Retweets',1)+I('qt','Quote tweets',0)+I('lk','Likes',3)
++S('b1','Reply button',[['a','normal'],['b','can’t reply']],'a')+S('b2','Retweet button',[['a','normal'],['b','can’t retweet'],['c','retweeted']],'a')+S('b3','Like button',[['a','normal'],['b','liked']],'a')
++'<details><summary>Quote tweet</summary>'+TPK()+S('qmode','Quote type',[['n','normal'],['d','deleted'],['m','muted account']],'n')+I('qn','Name','tai again')+I('qh','Handle · time','@sweetsweetdays · 14h')+I('qi','Icon URL',IC)+X('qtext','Quoted text (blank = no quote)')+I('qimg','Quoted image URL')+'</details>'
++'<details><summary>Poll (fill in at least one option)</summary>'+[1,2,3,4].map(i=>I('o'+i,'Option '+i)+I('p'+i,'Result % for option '+i+' (only if finished)')).join('')+C('pdone','poll finished (show results)')+I('pmeta','Votes line','179 votes · 13 minutes left')+'</details>';
+$('#dmset').innerHTML=PK()+I('date','Date label','Today')+I('me','Their name','tai again')+C('group','group chat')+C('hdr','chat header')+I('hicon','Header icon URL',IC);
+function row(box,h){const r=document.createElement('div');r.className='row';r.innerHTML='<div class="rhd"><button class="tg">Hide</button> <b class="rn"></b><input type="checkbox" name="cl" hidden></div><div class="rb">'+h+'<button class="mu">\u2191 Up</button><button class="md">\u2193 Down</button><button class="dup">Duplicate</button><button class="x">Remove</button></div>';$(box).append(r)}
+const addReply=(d={})=>row('#reps',PK()+I('name','Name','tai')+I('handle','Handle','@wanningzinho')+I('icon','Icon URL',IC)+I('time','Time','6h')+I('to','Replying to (e.g. @name; blank = none)')+X('text','Text','Here’s a reply')+X('imgs','Image URLs (one per line, max 4)')+I('rc','Replies',1)+I('lk','Likes',2)+C('liked','liked')+C('ver','verified')+C('priv','private (lock)')+C('promo','promoted')+C('nt','new thread (not a continuation)')+C('cens','censored images (sensitive content)')+S('cr','Single censored image shape',[['B','square'],['A','portrait']],'B')+S('k','Line bar size (sharebar/replyvertical)',[['0','auto'],[1,1],[2,2],[3,3],[4,4],[5,5]],0));
+const addMsg=(d={})=>row('#msgs',PK()+S('side','Side',[['received','received'],['sent','sent']],d.side||'received')+S('kind','Type',[['text','text'],['emoji','emoji'],['image','image / video URL'],['voice','voice message URL']],'text')+X('c','Content',d.c||'')+I('x','Voice length','0:02')+I('re','Reaction emoji (optional)')+I('t','Timestamp (blank = none)',d.t||'')+I('n','Sender name (group; blank = their name)')+I('av','Avatar URL (group, received)'));
+const rows=s=>[...document.querySelectorAll(s)].map(r=>{const o={};r.querySelectorAll('[name]').forEach(e=>o[e.name]=e.type=='checkbox'?e.checked:e.value);return o});
+const nm=n=>n==1?['1']:n==2?['2a','2b']:n==3?['2a','3a','3b']:['4a','4b','3a','3b'];
+const ul=t=>String(t||'').split('\n').map(s=>s.trim()).filter(Boolean).slice(0,4);
+const imgs=(p,t)=>{const u=ul(t);return u.length?nm(u.length).map((k,i)=>`<div class="${p}imgbox${k}"><p><img class="${p}img${k}" src="${A(u[i])}" alt=" " width="100%"></p></div>`).join(''):''};
+const ic=(u,c='icon')=>`<p><img class="${c}" src="${A(u)}" width="30px" alt=" "></p>`,vf=(v,p)=>(v?' <span class="verified"></span>':'')+(p?' <span class="priv"></span>':''),bucket=n=>n<=3?1:n<=6?2:n<=9?3:n<=13?4:5;
+const LR=/(https?:\/\/[^\s<]+|www\.[^\s<]+|\b[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|net|org|io|co|gg|tv|me|ly|app|dev|uk|ca|xyz|fm|link)\b(?:\/[^\s<]*)?)|(^|[^\p{L}\p{N}_&;\/])([@#][\p{L}\p{N}_]+)/gium;
+const PR='<br><span class="pollvotes"><span class="promoted"> </span>Promoted</span>';
+const TL=s=>{let h=E(s);if($('#auto').checked)h=h.replace(LR,(m,u,p,t)=>{if(u){const x=u.match(/[.,!?;:)]+$/),c=x?u.slice(0,-x[0].length):u;return '<span class="links">'+c+'</span>'+(x?x[0]:'')}return p+'<span class="links">'+t+'</span>'});return h.replace(/\n/g,'<br>')};
+function cimgs(r){const u=ul(r.imgs);if(!u.length)return '';const L=u.length==1?(r.cr=='A'?'A':'B'):'C',ks=u.length==2?['2a','2b']:u.length==3?['2a','3a','3b']:['4a','4b','4c','4d'],im=u.length==1?`<p><img class="imgcen${L}" src="${A(u[0])}" alt=" " width="100%"></p>`:`<p class="imgcenC">${ks.map((k,i)=>`<img class="imgcen${k}" src="${A(u[i])}" alt=" " width="100%">`).join('')}</p>`;return `<div class="imgboxcen${L}"><p><span class="imgboxcen${L}sym"></span><span class="imgboxcen${L}text1">Content warning: Sensitive content</span><span class="imgboxcen${L}text2">The Tweet author flagged this Tweet as showing sensitive content.</span></p><div class="imgboxcen${L}button"><p><span class="imgboxcenbuttontext">Show</span></p></div>${im}</div>`}
+function rep(r,sb){const L=r.liked?'b':'a';return ic(r.icon)+`<div class="replyid"><p><span class="replyname">${E(r.name)} </span>${vf(r.ver,r.priv)} <span class="replyhandle"> ${E(r.handle)} · ${E(r.time)}<span class="screenreader"> ago</span></span></p></div><p><span class="replydots"></span></p><div class="replycontent">${r.to?`<p><span class="replyhandle">Replying to <span class="links">${E(r.to)}</span></span></p><hr class="line2">`:''}<p>${TL(r.text)}${r.promo?PR:''}</p>${r.cens?cimgs(r):imgs('reply',r.imgs)}</div><div class="${sb}"><p><span class="replybutton1a"></span><span class="reply1a">${E(r.rc)}</span><span class="replybutton2a"></span><span class="reply2a"> </span><span class="replybutton3${L}"></span><span class="reply3${L}">${E(r.lk)}</span><span class="replybutton4"></span></p></div>`}
+function gen(){const th=$('#theme').value;let h;
+if(!$('#tw').hidden){const m=rows('#main')[0];
+const q=m.qmode=='d'?'<div class="twtqtdeleted"><p>This Tweet was deleted by the Tweet author. <span class="links">Learn more</span></p></div>':m.qmode=='m'?'<div class="mutedbox"><p><span class="mutedcontent">This Tweet is from an account you muted.</span><span class="mutedview">View</span></p></div>':m.qtext.trim()?`<div class="twtqtbox"><p><img class="iconqt" src="${A(m.qi)}" alt=" "></p><div class="qtid"><p><span class="replyname">${E(m.qn)} </span><span class="replyhandle"> ${E(m.qh)}</span></p></div><div class="qtcontent"><p>${TL(m.qtext)}</p>${m.qimg.trim()?`<div class="twtimgboxqt1"><p><img class="twtimgqt1" src="${A(m.qimg.trim())}" alt=" "></p></div>`:''}</div></div>`:'';
+let poll='';const idx=[1,2,3,4].filter(i=>m['o'+i].trim()),o=idx.map(i=>m['o'+i].trim());if(o.length){const pc=idx.map(i=>parseFloat(m['p'+i])||0);
+if(m.pdone){const wi=pc.indexOf(Math.max(...pc.slice(0,o.length)));poll=o.map((t,i)=>{const p=pc[i]||0,w=i==wi,z=p<=0?0:p<38?25:p<63?50:p<88?75:100;return `<div class="twtpollresults"><div class="twtpollresultstext1"><p>${w?'<b>'+E(t)+'</b>':E(t)}</p></div><div class="twtpollresultstext2"><p>${p}%</p></div>${!z?'':w?`<div class="twtpollbarwinner"><p><span class="twtpollbarwin${z}"></span></p></div>`:`<div class="twtpollbarothers"><p><span class="twtpollbarlos${Math.min(z,50)}"></span></p></div>`}</div>`}).join('')}
+else poll=o.map(t=>`<div class="twtpoll"><p><span class="twtpolltext">${E(t)}</span></p></div>`).join('');
+poll+=`<p><span class="pollvotes">${E(m.pmeta).replace('·','<b>·</b>')}</span></p>`}
+const nums=[[m.rt,'Retweet'],[m.qt,'Quote Tweet'],[m.lk,'Like']].filter(x=>String(x[0]).trim()&&String(x[0]).trim()!='0').map((x,i)=>`<span class="twtnumbers${i+1}">${E(x[0])}<span class="twttext"> ${x[1]}${String(x[0]).trim()=='1'?'':'s'}</span></span>`).join(' ');
+const R=rows('#reps .row');let rh='';
+R.forEach((r,i)=>{const nx=R[i+1],n=bucket(r.text.split('\n').reduce((a,l)=>a+Math.max(1,Math.ceil(l.length/32)),0)+(r.to?2:0)+(ul(r.imgs).length?6:0)),k=+r.k||n,b=rep(r,nx&&!nx.nt?'sharebar'+k:'sharebar');
+rh+=i==0?b:(r.nt?'<hr class="line">':`<p><span class="replyvertical${R[i-1]._k}"></span></p>`)+`<div class="reply">${b}</div>`;r._k=k});
+h=`<div class="twt"><div class="${th}"><div class="bg1"><div class="headerdm"><p><span class="headerbutton1"></span><span class="headertext">Tweet</span></p></div>${ic(m.icon)}<div class="twtid"><p><span class="replyname">${E(m.name)} </span>${vf(m.ver,m.priv)}<br><span class="replyhandle"> ${E(m.handle)}</span></p></div><p><span class="twtdots"></span></p><div class="twtcontent"><p>${TL(m.text)}${m.promo?PR:''}${q?'<span class="screenreader">. Quoting a tweet of: </span>':''}</p>${m.cens?cimgs({imgs:m.imgs.split('\n')[0],cr:m.cr}):imgs('twt',m.imgs)}${q}${poll}${m.circ?`<div class="twtcirclebox1"><p><img class="twtcircleicon" src="https://i.ibb.co/2j1rCXS/circle.png" alt=" "> <span class="twtcirclecontent"> Only people in ${E(m.handle)}’s Twitter Circle can see this Tweet. </span></p></div>`:''}</div><div class="twttimebox"><p><span class="twttime">${E(m.time)}</span></p><hr class="line">${nums?`<p>${nums}</p><hr class="line">`:''}</div><div class="sharebar"><p><span class="twtbutton1${m.b1}"></span><span class="twtbutton2${m.circ?'b':m.b2}"></span><span class="twtbutton3${m.b3}"></span><span class="twtbutton4"></span></p></div>${rh?'<hr class="line">'+rh:''}</div></div></div>`}
+else{const s=rows('#dmset')[0];let o=`<p><span class="dmdate">${E(s.date)}</span></p>`,pv='';
+rows('#msgs .row').forEach(r=>{const rc=r.side=='received',sd=r.side,cl='dm'+sd+(pv!=sd?'1':'2'),av=rc&&r.av?`<img class="icondm" src="${A(r.av)}" alt=" ">`:'';pv=sd;let m;
+if(r.kind=='text')m=`<span class="${cl}">${av}${T(r.c)}</span>`;
+else if(r.kind=='emoji')m=`<span class="dmemoji${sd}">${av}${E(r.c)}</span>`;
+else if(r.kind=='image')m=/\.(mp4|webm)(\?|$)/i.test(r.c)?`<video class="dm${sd}img" src="${A(r.c)}" controls="controls" playsinline="playsinline" preload="metadata"></video>`:`<img class="dm${sd}img" src="${A(r.c)}" alt=" ">`;
+else m=`<span class="${cl}"><audio controls="controls" preload="metadata"><source src="${A(r.c)}"></audio><span class="dmvoice${sd}"></span><span class="dmvoicetimer"><b> ${E(r.x||'0:02')}</b></span></span>`;
+o+=`<p>${m}</p>`;
+if(r.re)o+=`<div class="dmreaction${sd}"><p>${rc?'<span class="dmreactionborder"></span>':''}${E(r.re)} <span class="dmreactiontext">1</span></p></div>`;
+if(r.t){const n=E(r.n||s.me);o+=rc?`<div class="dmreactionreceived"><p><span class="dmtimestampreceived">${s.group?`<span class="screenreader">Sent by </span>${n} · ${E(r.t)}`:`<span class="screenreader">Sent by ${n} at </span>${E(r.t)}`} </span></p></div>`:`<div class="dmreactionsent"><p><span class="dmtimestampsent"><span class="screenreader">Sent by you at </span>${E(r.t)}</span></p></div>`}});
+if(s.group)o=`<div class="dmgroupchat">${o}</div>`;
+if(s.hdr)o=`<div class="bg1"><div class="headerdm"><p><span class="headerbutton1"></span><img class="headerdmicon" src="${A(s.hicon)}" alt=" "><span class="headerdmtext"><span class="screenreader">Chat with:</span>${E(s.me)}</span><span class="headerbutton4"></span></p></div>${o}</div>`;
+h=`<div class="twt"><div class="${th}">${o}</div></div>`}
+$('#out').value=h;$('#workskin').innerHTML=h;chk();decor();renum();save()}
+function chk(){document.querySelectorAll('[name=imgs],[name=qimg],[name=icon],[name=qi],[name=hicon],[name=av]').forEach(e=>{const l=e.parentElement,w=l.querySelector('.w');if(w)w.remove();const b=e.value.split('\n').map(s=>s.trim()).filter(Boolean).find(s=>!/^https?:\/\/\S+\.(jpe?g|png|gif|webp)(\?\S*)?$/i.test(s));if(b)l.insertAdjacentHTML('beforeend','<small class="w">'+(/pin\.it|pinterest\.[a-z.]+\/pin\//i.test(b)?'That’s a Pinterest page link, not an image. Open the pin’s full image and copy the image address (i.pinimg.com … .jpg).':'This doesn’t look like a direct image link. It should end in .jpg, .png, .gif or .webp.')+'</small>')})}
+const K='twtgen1';
+function save(){cs();try{localStorage.setItem(K,JSON.stringify({th:$('#theme').value,tab:$('#tw').hidden?'dm':'tw',main:rows('#main')[0],dmset:rows('#dmset')[0],reps:rows('#reps .row'),msgs:rows('#msgs .row')}))}catch(e){}}
+function fill(c,o){c.querySelectorAll('[name]').forEach(e=>{if(o[e.name]===undefined)return;if(e.type=='checkbox')e.checked=o[e.name];else e.value=o[e.name]})}
+function load(o){try{const s=o||JSON.parse(localStorage.getItem(K));if(!s||!s.reps||!s.msgs)return false;$('#theme').value=s.th;fill($('#main'),s.main);fill($('#dmset'),s.dmset);$('#reps').innerHTML='';$('#msgs').innerHTML='';s.reps.forEach(o=>{addReply();fill($('#reps').lastElementChild,o)});s.msgs.forEach(o=>{addMsg();fill($('#msgs').lastElementChild,o)});if(s.tab=='dm')document.querySelector('[data-t=dm]').click();return true}catch(e){return false}}
+$('#xc').value=$('#xcss').textContent.trim();$('#cx').onclick=async()=>{try{await navigator.clipboard.writeText($('#xc').value)}catch(e){$('#xc').select();document.execCommand('copy')}$('#cx').textContent='Copied!';setTimeout(()=>$('#cx').textContent='Copy CSS',1500)};
+$('#reset').onclick=()=>{const b=$('#reset');if(b.dataset.s){try{localStorage.removeItem(K)}catch(e){}location.reload()}else{b.dataset.s=1;b.textContent='Tap again to erase everything';setTimeout(()=>{delete b.dataset.s;b.textContent='Start over'},3000)}};
+document.addEventListener('input',gen);
+document.addEventListener('click',e=>{const t=e.target;if(t.classList.contains('x')){t.closest('.row').remove();gen()}
+if(t.dataset.t){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b==t));$('#tw').hidden=t.dataset.t!='tw';$('#dm').hidden=t.dataset.t!='dm';gen()}});
+$('#addr').onclick=()=>{addReply();gen()};$('#addm').onclick=()=>{addMsg();gen()};
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#out').value)}catch(e){$('#out').select();document.execCommand('copy')}$('#copy').textContent='Copied!';setTimeout(()=>$('#copy').textContent='Copy HTML',1500)};
+document.addEventListener('click',e=>{const t=e.target,r=t.closest?t.closest('.row'):null;if(!r)return;const c=t.classList;
+if(c.contains('mu')){if(!r.previousElementSibling)return;r.parentElement.insertBefore(r,r.previousElementSibling)}
+else if(c.contains('md')){if(!r.nextElementSibling)return;r.parentElement.insertBefore(r.nextElementSibling,r)}
+else if(c.contains('dup')){const d=r.cloneNode(true),a=[...r.querySelectorAll('[name]')],b=[...d.querySelectorAll('[name]')];a.forEach((el,i)=>{if(el.type=='checkbox')b[i].checked=el.checked;else b[i].value=el.value});r.after(d)}
+else return;gen()});
+$('#bkc').onclick=async()=>{const j=JSON.stringify({v:1,work:{th:$('#theme').value,tab:$('#tw').hidden?'dm':'tw',main:rows('#main')[0],dmset:rows('#dmset')[0],reps:rows('#reps .row'),msgs:rows('#msgs .row')},chars:CH,tweets:TW,projects:PJ});$('#bk').value=j;try{await navigator.clipboard.writeText(j)}catch(e){$('#bk').select();document.execCommand('copy')}$('#bkc').textContent='Copied!';setTimeout(()=>$('#bkc').textContent='Create & copy backup',1800)};
+$('#bkr').onclick=()=>{let ok=false;try{const d=JSON.parse($('#bk').value);if(d&&d.work&&d.work.reps&&d.work.msgs){localStorage.setItem(K,JSON.stringify(d.work));CH=d.chars||[];TW=d.tweets||[];PJ=d.projects||PJ;chRender();twRender();pjRender();ok=load();gen()}}catch(e){}$('#bkr').textContent=ok?'Restored!':'Could not restore';setTimeout(()=>$('#bkr').textContent='Restore from text',1800)};
+let PJ={};try{PJ=JSON.parse(localStorage.getItem('twtprojects1'))||{}}catch(e){}
+const snapNow=()=>({th:$('#theme').value,tab:$('#tw').hidden?'dm':'tw',main:rows('#main')[0],dmset:rows('#dmset')[0],reps:rows('#reps .row'),msgs:rows('#msgs .row')});
+function pjRender(){cs();try{localStorage.setItem('twtprojects1',JSON.stringify(PJ))}catch(e){}$('#pjl').innerHTML=Object.keys(PJ).map((n,i)=>`<div style="font-size:14px;margin:4px 0">${E(n)} <button class="pl" data-i="${i}">Load</button><button class="pd" data-i="${i}">Delete</button></div>`).join('')||'<small>No projects yet.</small>'}
+$('#pjs').onclick=()=>{const n=$('#pjn').value.trim();if(!n)return;PJ[n]=snapNow();pjRender();$('#pjs').textContent='Saved!';setTimeout(()=>$('#pjs').textContent='Save as project',1500)};
+document.addEventListener('click',e=>{const t=e.target;if(!t.classList)return;const n=Object.keys(PJ)[+t.dataset.i];if(t.classList.contains('pl')&&n){try{localStorage.setItem(K,JSON.stringify(PJ[n]))}catch(x){}$('#pjn').value=n;load(PJ[n]);if(PJ[n].tab=='tw')document.querySelector('[data-t=tw]').click();gen()}else if(t.classList.contains('pd')&&n){if(t.dataset.s){delete PJ[n];pjRender()}else{t.dataset.s=1;t.textContent='Tap again to delete';setTimeout(()=>{if(t.isConnected){delete t.dataset.s;t.textContent='Delete'}},2500)}}});
+function addGen(L){L=L.slice(0,12);if($('#grp').checked)$('#reps').innerHTML='';L.forEach(x=>{addReply();const o={name:String(x.name||'').slice(0,30),handle:String(x.handle||'').replace(/\s/g,'').replace(/^(?!@)/,'@').slice(0,20),text:String(x.text||'').slice(0,200),time:String(x.time||'1h'),rc:String(x.replies??0),lk:String(x.likes??0),nt:true},c=CH.find(c=>c.handle.toLowerCase()==o.handle.toLowerCase());if(c){o.icon=c.icon||IC;o.ver=!!c.ver;o.priv=!!c.priv}fill($('#reps').lastElementChild,o)});gen()}
+const RN=['Mia','Jay','Luna','Theo','Nora','Kai','Ivy','Leo','Zoe','Max','Ruby','Finn','Ada','Eli','Jade','Sam'],RS=['stan','ofc','daily','real','_x','updates','loves','archive','vibes','irl'],RT=['omg','wait','im screaming','not me crying at this','this is everything','literally same','no because WHY','i cant 😭','ok but this is so true','LMAOO','the way i just gasped','i need context','this made my day','not this again 💀','been waiting for this','respectfully… what','manifesting this','im not okay','who let you cook 🔥','this is so real','sending love 💙','i have thoughts','pls explain','you ate this','lowkey obsessed'],RK=[[/\?/,['wait is this a real question','i have an answer but im scared','yes. next question']],[/love|❤|miss|cute|sweet/i,['this is so sweet 🥺','my heart','i love them so much']],[/happy|congrats|won|yay|birthday/i,['CONGRATS 🎉','so proud of you!!','you deserve this']],[/sad|cry|tired|hate|bad|ugh/i,['sending hugs','hope you feel better','you got this, rest up']]],pk=a=>a[Math.floor(Math.random()*a.length)];
+$('#grd').onclick=()=>{const m=rows('#main')[0],n=+$('#gn').value,pool=[];RK.forEach(k=>{if(k[0].test(m.text))pool.push(...k[1],...k[1])});pool.push(...RT);const used=new Set(),L=[];for(let i=0;i<n;i++){let t;do{t=pk(pool)}while(used.has(t)&&used.size<pool.length);used.add(t);const nm=pk(RN);L.push({name:nm+(Math.random()<.4?' '+pk(['🌙','✨','💫','🦋']):''),handle:'@'+nm.toLowerCase()+pk(RS)+(Math.random()<.5?Math.floor(Math.random()*99):''),text:t,time:pk(['2m','14m','37m','1h','3h','5h','8h']),replies:Math.floor(Math.random()*4),likes:Math.floor(Math.random()*60)})}addGen(L);$('#gst').textContent='Added '+n+' random replies. Edit them however you like.'};
+$('#gcp').onclick=async()=>{const m=rows('#main')[0],n=+$('#gn').value,old=rows('#reps .row').map(r=>r.handle+': '+r.text).join('\n'),who=$('#gch').checked&&CH.length?CH.map(c=>c.name+' '+c.handle).join('; '):'',po=[1,2,3,4].map(i=>m['o'+i]).filter(Boolean).join(', '),ex=$('#gx').value.trim();
+const p=['You write fake Twitter replies for a fanfiction chat-screen generator. Write '+n+' short replies to this tweet.','Tweet by '+m.name+' ('+m.handle+'): "'+m.text+'"',m.qtext.trim()?'It quotes this tweet: "'+m.qtext+'"':'',po?'It has a poll with these options: '+po:'','Vibe: '+$('#gv').value+'.',ex?'Notes from the author: '+ex:'',who?'Some replies must come from these accounts, using exactly these names and handles, in character: '+who+'.':'',old?'Replies that already exist (do not repeat them): '+old:'','Rules: the replies must react to what is actually happening in the tweet. Use made-up usernames and handles (a handle starts with @ and has no spaces). Vary tone, length and style, in a casual Twitter voice, sometimes lowercase, sometimes emojis. No real people, no slurs, no harassment. Each reply is under 180 characters. Return only a JSON array of objects shaped like {"name":string,"handle":string,"text":string,"time":string such as "2h" or "37m","replies":number,"likes":number}.'].filter(Boolean).join('\n');
+$('#gpr').value=p;try{await navigator.clipboard.writeText(p);$('#gst').textContent='Prompt copied. Paste it into ChatGPT, then paste its answer below.'}catch(e){$('#gpr').select();document.execCommand('copy');$('#gst').textContent='Prompt copied (or copy it from the box).'}};
+$('#gim').onclick=()=>{const st=$('#gst');try{const s=$('#gin').value,a=s.indexOf('['),b=s.lastIndexOf(']');if(a<0||b<a)throw 0;const L=JSON.parse(s.slice(a,b+1));if(!Array.isArray(L))throw 0;const K2=L.filter(x=>x&&x.text);if(!K2.length)throw 0;addGen(K2);st.textContent='Added '+Math.min(K2.length,12)+' replies. Edit them however you like.'}catch(e){st.textContent='I couldn\u2019t read that. Paste the whole answer from the AI (it should start with [ and end with ]).'}};
+function decor(){document.querySelectorAll('input[type=text]').forEach(e=>{if(!/^(name|handle|icon|qn|qh|qi|qimg|hicon|me|av|cn|ch|ci)$/.test(e.name)||e.dataset.pb)return;e.dataset.pb=1;const b=document.createElement('button');b.type='button';b.className='pb';b.textContent='Paste';e.after(b)})}
+document.addEventListener('click',async e=>{const t=e.target;if(!t.classList||!t.classList.contains('pb'))return;e.preventDefault();const i=t.previousElementSibling;try{const s=await navigator.clipboard.readText();i.value=s.trim();i.dispatchEvent(new Event('input',{bubbles:true}))}catch(x){i.focus();t.textContent='Blocked here: tap the box and paste';setTimeout(()=>t.textContent='Paste',3000)}});
+function chLabel(){$('#cht').textContent=($('#chl').hidden?'Show':'Hide')+' characters ('+CH.length+')'}
+$('#cht').onclick=()=>{$('#chl').hidden=!$('#chl').hidden;chLabel()};
+function renum(){[['#reps','Reply','rcnt'],['#msgs','Message','mcnt']].forEach(([s,w,c])=>{const R=document.querySelectorAll(s+' .row');R.forEach((r,i)=>{const kk=r.querySelector('[name=cl]');if(kk){r.classList.toggle('cl',kk.checked);const tb=r.querySelector('.tg');if(tb)tb.textContent=kk.checked?'Show':'Hide'}const g=n=>{const e=r.querySelector('[name='+n+']');return e?e.value:''},n=r.querySelector('.rn');if(n)n.textContent=w+' '+(i+1)+(r.classList.contains('cl')?' \u00b7 '+(s=='#reps'?g('handle'):g('side'))+' \u00b7 '+(s=='#reps'?g('text'):g('c')).replace(/\n/g,' ').slice(0,28):'')});const e=document.getElementById(c);if(e)e.textContent=R.length})}
+document.addEventListener('click',e=>{const t=e.target;if(!t.classList||!t.classList.contains('tg'))return;const r=t.closest('.row');const k=r.querySelector('[name=cl]');k.checked=!k.checked;gen()});
+let UI={};try{UI=JSON.parse(localStorage.getItem('twtui1'))||{}}catch(e){}
+function applyUI(){document.querySelectorAll('fieldset').forEach((f,i)=>{const c=!!UI[i];f.classList.toggle('fc',c);const b=f.querySelector(':scope>legend .ft');if(b)b.textContent=c?'Show':'Hide'})}
+document.querySelectorAll('fieldset').forEach((f,i)=>{const l=f.querySelector(':scope>legend');if(!l)return;const b=document.createElement('button');b.type='button';b.className='ft';b.dataset.i=i;l.append(b)});
+document.addEventListener('click',e=>{const t=e.target;if(!t.classList||!t.classList.contains('ft'))return;const i=t.dataset.i;UI[i]=!UI[i];try{localStorage.setItem('twtui1',JSON.stringify(UI))}catch(x){}applyUI();cs()});
+applyUI();
+var cloudReady=false,cdoc=null,ctimer=0;
+function cs(){if(!cloudReady||!cdoc)return;clearTimeout(ctimer);ctimer=setTimeout(async()=>{try{const ts=Date.now();await cdoc.set({ts,blob:JSON.stringify({chars:CH,tweets:TW,projects:PJ,ui:UI,work:snapNow()})});try{localStorage.setItem('twtts1',String(ts))}catch(x){}}catch(e){}},1500)}
+(async()=>{try{if(!window.claude||!claude.use)return;const db=await claude.use('db'),u=await claude.use('user');if(!db||!u)return;const id=await u.id();if(!id)return;cdoc=db.doc('data/users/'+id+'/store');const s=await cdoc.get();if(s.exists){const d=s.data();let lt=0;try{lt=+localStorage.getItem('twtts1')||0}catch(x){}if(d&&d.blob&&d.ts>lt){const b=JSON.parse(d.blob);CH=b.chars||[];TW=b.tweets||[];PJ=b.projects||{};UI=b.ui||UI;applyUI();chRender();twRender();pjRender();if(b.work&&load(b.work))gen()}}cloudReady=true;cs()}catch(e){}})();
+chRender();twRender();pjRender();if(!load()){addReply();addMsg({c:'We have direct messages too!'});addMsg({c:'Look',t:'9:00 AM'});addMsg({side:'sent',c:'And emojis too!!!',t:'10:13 AM · Seen'})}gen();
+</script></body></html>
